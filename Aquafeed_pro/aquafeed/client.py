@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import urllib.error
 import urllib.request
-import uuid
 
 
 class DeviceClient:
@@ -36,6 +35,6 @@ class DeviceClient:
         return result
 
     def sync(self, body: dict) -> dict:
-        body = dict(body)
-        body["request_id"] = str(uuid.uuid4())
+        if not body.get("request_id"):
+            raise ValueError("sync request_id is required")
         return self.post("sync", body)

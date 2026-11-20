@@ -18,12 +18,12 @@ class SwingMotor:
         self.b.start(0)
 
     def drive(self, direction: str, duty_percent: float) -> None:
-        if direction not in ("home", "scatter"):
-            raise ValueError("direction must be 'home' or 'scatter'")
+        if direction not in ("forward", "reverse"):
+            raise ValueError("direction must be 'forward' or 'reverse'")
         if isinstance(duty_percent, bool) or not 0 < float(duty_percent) <= 100:
             raise ValueError("PWM duty must be greater than 0 and at most 100 percent")
         self.stop()
-        pwm = self.a if direction == "scatter" else self.b
+        pwm = self.a if direction == "forward" else self.b
         pwm.ChangeDutyCycle(float(duty_percent))
 
     def stop(self) -> None:

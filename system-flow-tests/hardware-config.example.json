@@ -8,8 +8,6 @@
   "settle_window_samples": null,
   "maximum_settling_seconds": null,
   "post_feed_settle_delay_seconds": null,
-  "limit_switch_active_level": null,
-  "swing_position_feedback_verified": false,
   "blower_relay_active_level": null,
   "swing": {
     "maximum_travel_seconds": null,

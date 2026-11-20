@@ -15,9 +15,3 @@ BLOWER_RELAY_IN = 24
 HX711_DOUT = 5
 HX711_SCK = 6
 
-# Proposed feedback pins in the wiring handoff; not wired/verified in the drawing.
-NOZZLE_1_INDEX = 16
-NOZZLE_2_INDEX = 20
-SWING_HOME = 21
-SWING_END = 26
-

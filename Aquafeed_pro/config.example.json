@@ -10,6 +10,13 @@
   "commissioned": false,
   "gpio_enabled": false,
   "timezone": "Asia/Manila",
+  "clock": {
+    "quality": "invalid",
+    "uncertainty_ms": null
+  },
+  "sample_interval_seconds": 30,
+  "load_cell_stability_tolerance_g": null,
+  "feed_capacity_g": null,
   "pins_bcm": {
     "nozzle_1": 18,
     "nozzle_2": 17,
@@ -17,13 +24,17 @@
     "swing_in2": 23,
     "blower_relay": 24,
     "hx711_dout": 5,
-    "hx711_sck": 6,
-    "nozzle_1_index": 16,
-    "nozzle_2_index": 20,
-    "swing_home": 21,
-    "swing_end": 26
+    "hx711_sck": 6
   },
   "physical_profile": null,
   "calibration_file": "/var/lib/aquafeed/loadcell-calibration.json",
-  "bluetooth_sensor": null
+  "bluetooth_sensor": {
+    "enabled": false,
+    "name": "",
+    "address": "",
+    "service_uuid": "0000ff01-0000-1000-8000-00805f9b34fb",
+    "characteristic_uuid": "0000ff02-0000-1000-8000-00805f9b34fb",
+    "scan_seconds": 5,
+    "calibration_verified": false
+  }
 }
