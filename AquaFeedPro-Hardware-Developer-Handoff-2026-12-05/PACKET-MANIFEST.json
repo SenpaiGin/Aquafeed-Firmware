@@ -1,0 +1,2760 @@
+{
+  "prepared_date": "2026-12-05",
+  "timezone": "Asia/Manila",
+  "source_pr": "https://github.com/kin2001/AquaFeedPro/pull/79",
+  "source_commit": "87d37041f8de0cce7c17eac256a4712812e6d661",
+  "contract_version": "2.8.0",
+  "protocol_major": 2,
+  "files": [
+    {
+      "path": "AquaFeedPro/.github/pull_request_template.md",
+      "bytes": 1822,
+      "sha256": "0f42f06931e8f7d4a36eb9f7677a7b29c8ccb222849ca69873d83cb4bf3b5111"
+    },
+    {
+      "path": "AquaFeedPro/.github/workflows/ci.yml",
+      "bytes": 13352,
+      "sha256": "30e11aa45a27723056aeb6e506f625ebda30d3cdef100a540d302faaf9eec79e"
+    },
+    {
+      "path": "AquaFeedPro/AGENTS.md",
+      "bytes": 8939,
+      "sha256": "c0ef14af41fc32fad9cbdab2f29329127bc51e93057159719c6c7d2c5a4be72d"
+    },
+    {
+      "path": "AquaFeedPro/AI_DEVELOPMENT_WORKFLOW.md",
+      "bytes": 12011,
+      "sha256": "ef9e8aad488945869f18c2ac5e6e8e8eb2d3de0c2a1ee6426699766f070cf131"
+    },
+    {
+      "path": "AquaFeedPro/contracts/.gitignore",
+      "bytes": 44,
+      "sha256": "c711d3a30ff06fa7516c864bd6e3a0e63590153c64b61943be4d4febf4818d37"
+    },
+    {
+      "path": "AquaFeedPro/contracts/CHANGELOG.md",
+      "bytes": 11696,
+      "sha256": "541979be27c11b722dbd604812e314d70837c926988f358ee6d6f2ea8ff3cd2f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-array.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-boolean.json",
+      "bytes": 96,
+      "sha256": "b6097f557865b87dd8c5d577518ec729ee914fe20ad0a55fe4d4334ffdbc8754"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-duplicate.json",
+      "bytes": 98,
+      "sha256": "c1ceda654ebfb1daaacb6357fda93350f96abd526ca8ed6c60ef7233029ebbda"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-empty.json",
+      "bytes": 83,
+      "sha256": "c6de0df801e7161da4bfa76764570ffa4fd05e3672758d0c6f533872d5c1d1e3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-extra.json",
+      "bytes": 107,
+      "sha256": "59b2a4b79a52b27cf915b98872dcdc13815d79e46a7ce1e597150ad6edae59bc"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-fraction.json",
+      "bytes": 95,
+      "sha256": "e61f80b98d4a77ed8d8760c3bb5fc304c777d40cff683b32cc8710b11f2e98be"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-missing-field.json",
+      "bytes": 72,
+      "sha256": "3416cac01b996ae6dba40e9455bbe2d5b8a0bb5fecec224382df9fdeb1a7ddac"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-negative.json",
+      "bytes": 94,
+      "sha256": "2148c64223cb960109c98a265cae2f73f7b29917d6208a6fb394eaad7acabd18"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-nonfinite.json",
+      "bytes": 97,
+      "sha256": "eba2a39757868291ae04af73da17304e7169666cb40b245e8cbc5c6d3d019263"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-null-revision.json",
+      "bytes": 96,
+      "sha256": "146649a2953d13caafaed8dd9b136fabcee6cfa65941d7278741091d713e9298"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-null.json",
+      "bytes": 5,
+      "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-overflow.json",
+      "bytes": 108,
+      "sha256": "254a4367191cf3cad8fde8ce0a97d99e6e200ef77a637dd2aeb598c3fccb0ef3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-resource.json",
+      "bytes": 101,
+      "sha256": "a6157c4b336fc6dbe2c1442dbe4141d1e926ca0f36c4f43428ff82f237886183"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-revision-extra.json",
+      "bytes": 105,
+      "sha256": "83fbe40171d78c702d241960299cbb902cbe61cd93dbc97ab5992c861c5e8c69"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-revision-missing.json",
+      "bytes": 100,
+      "sha256": "0679090bd4b6add88fdd0be05d25806371dace9845e9ac7662be029cae48e546"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-revision-unknown.json",
+      "bytes": 104,
+      "sha256": "1222843a092ae8f1aa0aaa89abba1bf9a6d3dce226e8615f64e7588a39aa56ab"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-string.json",
+      "bytes": 95,
+      "sha256": "b1af8f0911180e807786106931c875892c884e31410312798def9819b85d45f1"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-uppercase.json",
+      "bytes": 93,
+      "sha256": "2dd91aeaad53bca08ba5cd707872eaf46b28fcf732c890331f7b208762e571fc"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/invalid-uuid.json",
+      "bytes": 67,
+      "sha256": "c2a9e906c2121887b4e7505c6bea97b5b4a252ddc98043be0314a59c808b9991"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/manifest.json",
+      "bytes": 1542,
+      "sha256": "bf27488006db607f1d6625ea3e7bf33527ad05b2dd044ca7c6929b8b0adde695"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/valid-all.json",
+      "bytes": 229,
+      "sha256": "7451d13a82d88837562affad90e02afacf0550ce04a185e3a7f152064ba52e88"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/valid-max.json",
+      "bytes": 125,
+      "sha256": "4d79cb4009a3905bc4d2632f6d18dbf49d059f2b727866b4738b90b2eca620e9"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/app-device-updates-v1/valid-zero.json",
+      "bytes": 93,
+      "sha256": "9cefa39cbc79deee6e32d584f86f0905581e8b6f3ae07b3efa2972e229ba8451"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/access-revoked-valid.json",
+      "bytes": 141,
+      "sha256": "997d95137ebd973e7fa2211314af5d4250c9b95f48bb4b53fc7198ae5242b3ad"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/additive-field-valid.json",
+      "bytes": 104,
+      "sha256": "756909661c9f9000b96cdff42fef582be627b43b2565275252c03ba3f3f3367c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/alias-update-valid.json",
+      "bytes": 117,
+      "sha256": "542549d1ff8aedf88c6c5aec24c0cb28988721de6b2e1f69c0445c39f671e866"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/command-delivery-valid.json",
+      "bytes": 410,
+      "sha256": "2bfb703985bb0b022671d4e83e727bb329caffd9d1a751f9f185ba602189276f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/command-replay-out-of-order.json",
+      "bytes": 232,
+      "sha256": "a6bb4367bd785e814ff87357241b1119f71666154b68ee681ec1cd7b6862b13a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/command-running-no-events.json",
+      "bytes": 61,
+      "sha256": "065e7f1f762adb78b3eefbfd3cdd097c0885ce3ea5a706e6cb8670a9cfb8653a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/command-terminal-non-regression.json",
+      "bytes": 174,
+      "sha256": "a299c7ab4518e8ec1b21cb7b6f2fee7e5d49d4d24834830a59fc12ac1db46fc7"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/command-unknown-reboot-valid.json",
+      "bytes": 513,
+      "sha256": "9b706e9cb1d684114e1f6cd3456443f2484347f06f2a372105451420018b233c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/command-unreliable-transition.json",
+      "bytes": 178,
+      "sha256": "3ec384808824c0280bbd23c4ca2f953614826735df62992668919101d362a873"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/config-fixed-dose-valid.json",
+      "bytes": 421,
+      "sha256": "c95e9b3152ed427c46e3418f5b0faf2b9669dfc6c2b10b6752f82b6a91b64e34"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/configuration-replay-applied-valid.json",
+      "bytes": 381,
+      "sha256": "1d313f0d6e47c7161fc8a15023b244be0791eb03fbc64c69991f80dc22219560"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/configuration-request-replay.json",
+      "bytes": 769,
+      "sha256": "2497746d327d9f7b2651c8b66e432968c027c4dd1b08982c96a09b5ebf3c7de5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/event-outcome-mismatch-invalid.json",
+      "bytes": 542,
+      "sha256": "8ad88a6eed03d635c0cbc71b84135558ec49a82a07031563713a6ade7087a634"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/expiry-after-possible-start.json",
+      "bytes": 229,
+      "sha256": "4a39b814a2f7a5dc1b409d3c3324fce4005807966dcbf616308260fb4a765e26"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/expiry-confirmed-not-started.json",
+      "bytes": 147,
+      "sha256": "287e441e5064ca3df1f65c2546fc305d49bf9141b5527ee7a43ba5b0ba01544a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/feed-replay-completed-valid.json",
+      "bytes": 580,
+      "sha256": "f3faabfca96ec6f37c1f99b28eb4832bd1391f18131911398da45f5e7a524082"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/fixed-portion-valid.json",
+      "bytes": 223,
+      "sha256": "2cf0f50c44d0cb488ac41cc72394bbb21e5b500090953c9d2e17e0a3f5bcf023"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/invalid-calendar-date-invalid.json",
+      "bytes": 581,
+      "sha256": "0daee2db5fc2236fd947e90f01c1ed939de691d551c1b8882531e55777c32d6e"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/invalid-timezone-invalid.json",
+      "bytes": 240,
+      "sha256": "1d6664246612b18da9bb0eb47ffca252d51327ad84c19a103f3a14171a34eb33"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/invalid-utc-calendar-time-invalid.json",
+      "bytes": 303,
+      "sha256": "612ce04a850c0469f5ab4306aa8f7fef3a07c90174afee9f655f67c830cf9c57"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/maintenance-ack-retains-unknown-valid.json",
+      "bytes": 658,
+      "sha256": "75747278945ec6f7168b8da282ce8344b9385e23ba0889bc2cbb44f2d43ed21a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/maintenance-invented-measurement-invalid.json",
+      "bytes": 654,
+      "sha256": "5892ed1053c5bc993dd359625ddc708e3f16a5d1539c0ecf48e4e20f9bb81e92"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/manual-feed-valid.json",
+      "bytes": 194,
+      "sha256": "32917473ca4e6e5557a5763da0ce5f4055808ca3773b360aa345ecea16d658b2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/manual-idempotency.json",
+      "bytes": 823,
+      "sha256": "aea1713ed4eac6b61810fcefca395ddb89c8210e5bad7a9b32fec483b497cfba"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/missing-request-id-invalid.json",
+      "bytes": 142,
+      "sha256": "c417fd19010f44aa0e26f3ed42e082619e6ba6833009073100ff0dc7f77a089d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/non-finite-number-invalid.json",
+      "bytes": 197,
+      "sha256": "149cff716415ae8b960654273c3cea71466ca6d0b4c87fbd681105f8f574f435"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/numeric-timezone-offset-invalid.json",
+      "bytes": 1703,
+      "sha256": "e5caacbe0dac007893d34ce051e0023478069911467264aeb37792ff0872ea78"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/pair-request-valid.json",
+      "bytes": 227,
+      "sha256": "c5744b83c1be9379d6e443a97c1cbf44a979e00bd99203c8c1d2b7c2ecbc620f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/quality-null-coupling-invalid.json",
+      "bytes": 695,
+      "sha256": "13d620d89820809c125c3ca6ce69f5653ba1db4953b9a58c37879bf2406c4726"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/reboot-interruption.json",
+      "bytes": 116,
+      "sha256": "952fdef40203465bfb0007e116c828f6e4146d7b11cbbb19c28e2158f673e886"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/run-event-failed-valid.json",
+      "bytes": 543,
+      "sha256": "1571cce80249ee035367e876bd467314425ce44a8fc3567ecca5c37296e84d5b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/schedule-clock-recovery.json",
+      "bytes": 174,
+      "sha256": "fcb41b391854d787c5c4ab76e7d83cfd214e7a20d0d6443c73fcf0052dbe0bd3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/schedule-dst.json",
+      "bytes": 238,
+      "sha256": "0af46ff504ace4900755cb3110c26dd1fb74b213ca445c1332188b5cf4392a06"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/schedule-stable-occurrence.json",
+      "bytes": 253,
+      "sha256": "82c0563644da1f9cacda5b00bc42ff316011481b9dad25639d6fe61cb0c07720"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/scheduled-skip-valid.json",
+      "bytes": 553,
+      "sha256": "dd8bc9b808a085304f36bfe4f48153eb6185c11ed1fb3b0ff393b8d420de94c9"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/semantic-replay-reordered.json",
+      "bytes": 7778,
+      "sha256": "ca600c71fcb9b0450bd7a1e3de3d37248bb767a37b51c692d5fe87bf7aac8171"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/simulator-capabilities-valid.json",
+      "bytes": 528,
+      "sha256": "3822da9339e10af220e3b8719db748b6880084d7af6343195e40bd008baba1d2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/sync-duplicate-ack.json",
+      "bytes": 1048,
+      "sha256": "ce156f1e80887d2c90d55f56f62e3572dbb48bd2e886292b5b0aaf6a268deb83"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/sync-invalid-clock-valid.json",
+      "bytes": 686,
+      "sha256": "baf0c08de0c5816a31e1593d1466f575f87f13918f2ce2a6287a83ff0be49bfb"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/sync-replay-records-valid.json",
+      "bytes": 1467,
+      "sha256": "696e0a0cd88139ab44137127bbcec0784edb4ee8378383efb42493fcccf7dc07"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/sync-total-sample-cap-invalid.json",
+      "bytes": 25874,
+      "sha256": "043421388cffbe5a60054fb44b0902fd3afcae613b92de1b19f3deb0b7ee1ff8"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/sync-total-sample-cap-valid.json",
+      "bytes": 25675,
+      "sha256": "946155c0a8ccb83f5787f7f5284e32989a45c6820bb134b80ee8db9870d1f98f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/timezone-case-insensitive-valid.json",
+      "bytes": 421,
+      "sha256": "93814f932b1956ad8eb0c324a85206abb1dc0a1141582826906bf031c3edf8cd"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/timezone-casing.json",
+      "bytes": 217,
+      "sha256": "81972ffeab33dd02f4026b2cca413f3218002709d65e0483379b24554017f3f4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unknown-command-invented-measurement-invalid.json",
+      "bytes": 569,
+      "sha256": "9beb6fbc0827ca92ab290fcf80fae0f7b2ecd0fbc280f204e78d4417179e44c5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unknown-command-state-invalid.json",
+      "bytes": 577,
+      "sha256": "1ad1a6816500f4df442513bf9be97d42307a242a303972f8d47d907ef8bb6e00"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unknown-command-type-invalid.json",
+      "bytes": 394,
+      "sha256": "0ff0adfcf217b1cbc02c903a070281b748e83285f5caf4ed0a30fb9b035fdf32"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unknown-dose-invalid.json",
+      "bytes": 198,
+      "sha256": "49b5ab798079a7911ea3392382bd34283577a54bd82c8b2f71c304805a715538"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unknown-event-invented-measurement-invalid.json",
+      "bytes": 541,
+      "sha256": "8c8eae4bec890b45a906d1e724b3cfbf508080a67585bd3770ea06ae009fec34"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unknown-late-reliable-evidence.json",
+      "bytes": 147,
+      "sha256": "65db020ae57c8603d0a18ec688f5f9cea5ccf46d97dadb74673dbde280035943"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unknown-maintenance-clear.json",
+      "bytes": 254,
+      "sha256": "a3ba650f0174b317be751adeec3b10f6b4343f1a906086cc5edfcd8c44f20ac4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/unsupported-major-invalid.json",
+      "bytes": 73,
+      "sha256": "98a21327458302326cd1f920f72d1480942be24946f2cad20c6665300d613a27"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/access-revoked-valid.json",
+      "bytes": 141,
+      "sha256": "997d95137ebd973e7fa2211314af5d4250c9b95f48bb4b53fc7198ae5242b3ad"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/additive-field-valid.json",
+      "bytes": 104,
+      "sha256": "1a5b31fef1a611fe4208dbad1638024f79b64d064f867369666d560ea325416c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/alias-update-missing-revision-invalid.json",
+      "bytes": 116,
+      "sha256": "7ade2c2eec3cfea99dc682862459f03090c82a6cb44d281471aee226baa1fd1e"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/alias-update-valid.json",
+      "bytes": 138,
+      "sha256": "2662b180967b0ab85a44a2826efce099eeb0375b16efd7f71cef252654f80dab"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/android-push-token-registration-invalid.json",
+      "bytes": 232,
+      "sha256": "9786c44c05d137eef88d2b5844350378abb927a9d858e8c423b465770b9adca3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/android-push-token-registration-valid.json",
+      "bytes": 238,
+      "sha256": "9df679e155d3208e425f5433c982dee1232349c36ec02294108f0f0d4bcfaccb"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/android-push-token-revocation-valid.json",
+      "bytes": 82,
+      "sha256": "85a4a17c006794a4ffe91aef04f94526bbac646334749562d288fcdc89785f53"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-delivery-valid.json",
+      "bytes": 529,
+      "sha256": "3bd232a42e14df60acbe52128a7b3248c9b1124bd0887b8118d9d64cf58855c3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-progress-binding.json",
+      "bytes": 12283,
+      "sha256": "328ca1dff2bd711265e98ee2a9738b5ee9e92eb9d9cfc84781d7e0c23d740f9d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-replay-out-of-order.json",
+      "bytes": 232,
+      "sha256": "a6bb4367bd785e814ff87357241b1119f71666154b68ee681ec1cd7b6862b13a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-running-no-events.json",
+      "bytes": 62,
+      "sha256": "b506d7baddd294f4faaf7104d34832c94105952ef63b32b5178e18b281f5dda5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-status-completed-incomplete-invalid.json",
+      "bytes": 931,
+      "sha256": "b2c74bdc4711c31a2d025b193c51c0893bb0a8d77492299c3d8d029ed1bb0130"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-status-partial-both-failed-invalid.json",
+      "bytes": 921,
+      "sha256": "38f2ced9662c90c513561b1bdb2650875fe9b9dd0a416b014a3ccb89c843feb2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-status-partial-failed-completed-valid.json",
+      "bytes": 924,
+      "sha256": "8f4ae7b10688bdd4a4ad778af28ae18a39e3a660d060fb5f6fb6442301f26658"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-status-partial-unknown-lockout-valid.json",
+      "bytes": 925,
+      "sha256": "24786bedc68fc3000625659a5517c2960e4c98671a1119382db0c60acb4bc571"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-status-partial-unknown-maintenance-resolved-valid.json",
+      "bytes": 1068,
+      "sha256": "d309ecfad51cf9984661b5427ae57d7b15da04503d817686f927e011eb613de6"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-status-partial-unknown-unlocked-invalid.json",
+      "bytes": 926,
+      "sha256": "681ff255a7ba6d0ea56a92c4c1eee95fa4c46427ed98e48b2d5237ee035a8ca3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-status-unknown-maintenance-resolved-valid.json",
+      "bytes": 840,
+      "sha256": "b9e366fd3786b0e718effd7e6c969ba0e3f5b6c07eb65b7007f5191dd3208f9c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-terminal-non-regression.json",
+      "bytes": 174,
+      "sha256": "a299c7ab4518e8ec1b21cb7b6f2fee7e5d49d4d24834830a59fc12ac1db46fc7"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-unknown-reboot-valid.json",
+      "bytes": 697,
+      "sha256": "798b14fac5a15e45e37ed73e844e6bca339b350e794fb4467b257571cae73476"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/command-unreliable-transition.json",
+      "bytes": 178,
+      "sha256": "3ec384808824c0280bbd23c4ca2f953614826735df62992668919101d362a873"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/config-fixed-dose-valid.json",
+      "bytes": 453,
+      "sha256": "d70ed532353cb85f148df439d9853fdaf3c76292be365dfdb165b28abcaf2abc"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/configuration-read-valid.json",
+      "bytes": 1141,
+      "sha256": "94fe2e50bbb379e02825be96f2a290d2e2ad32ba7b1cd7d9948ef7e2b655a20f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/configuration-replay-applied-valid.json",
+      "bytes": 381,
+      "sha256": "1d313f0d6e47c7161fc8a15023b244be0791eb03fbc64c69991f80dc22219560"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/configuration-request-replay.json",
+      "bytes": 769,
+      "sha256": "2497746d327d9f7b2651c8b66e432968c027c4dd1b08982c96a09b5ebf3c7de5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/device-wait-extra-command-invalid.json",
+      "bytes": 129,
+      "sha256": "5c806e6d7e00a9d61e8a1d1fe4f7176c98751dd8d03c8b06d5fcaa7738e1e756"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/device-wait-request-valid.json",
+      "bytes": 110,
+      "sha256": "e073f1b644f97f4a63bee25ba1fdb8919e813dcabf9ae24ef0988b0e146c8aa7"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/device-wait-response-valid.json",
+      "bytes": 124,
+      "sha256": "ea8c38e2d5dcb53983554538518927d7b8578318625979fd7e6084c1a6e0d0ef"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/do-graph-gaps-valid.json",
+      "bytes": 1150,
+      "sha256": "d2a57603fcef1eae43969ef5d6c1a42c738c958c76774382f0f537acc34c0892"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/do-graph-unsupported-valid.json",
+      "bytes": 903,
+      "sha256": "2d7248dc7da99b36c078b78b578b28d54a812c96b65b74140cb2d6a485623f3b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/event-outcome-mismatch-invalid.json",
+      "bytes": 580,
+      "sha256": "d6e60d0ff1bd34023841eb58a074230deb8ba6cacbbbeaa1fa50ac26231e0520"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/expiry-after-possible-start.json",
+      "bytes": 229,
+      "sha256": "4a39b814a2f7a5dc1b409d3c3324fce4005807966dcbf616308260fb4a765e26"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/expiry-confirmed-not-started.json",
+      "bytes": 147,
+      "sha256": "287e441e5064ca3df1f65c2546fc305d49bf9141b5527ee7a43ba5b0ba01544a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/feed-replay-completed-valid.json",
+      "bytes": 766,
+      "sha256": "e44fbb96fcde68ee88e9713612bd248f07fe26ce1bc966b527f3947225d2c34c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/fixed-portion-valid.json",
+      "bytes": 306,
+      "sha256": "47b73a39b819d258fed63801860a4551c20e8bad21cdfc596de2b122a993c96a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/history-page-unknown-valid.json",
+      "bytes": 1331,
+      "sha256": "e0e4e3f997e554ecbdd82a7b24b1693361183673b86e69c605742fdcc105049d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280--1.json",
+      "bytes": 3,
+      "sha256": "ee3aa64bb94a50845d5024cd4bd20202a4567aed5cd5328c0d97e9920775fc28"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-0.json",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-14.json",
+      "bytes": 3,
+      "sha256": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-14400.json",
+      "bytes": 6,
+      "sha256": "d1df2ce6a8378b472c34f19f83fe8e12d5da0aff5b20c2f403fc4d9ac143eea2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-15.json",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-28800.json",
+      "bytes": 6,
+      "sha256": "dd8320352cecbbf6bf1b47b83da4829d0a301934bde1263f92e5e9a8126419c7"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-30.json",
+      "bytes": 3,
+      "sha256": "f4ccd05b3271c386ee55d9876c7450012a3b361e5065c09dc22075e38b3cc35c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-31.json",
+      "bytes": 3,
+      "sha256": "32c2643e0dc65524c9f1f6f9f00937322fd68d59986bc381d9ff2285d23e353d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-3600.json",
+      "bytes": 5,
+      "sha256": "997f68b79ee040275f049d01fe8f81d19b4934fc6f616a277a56e0c5e1e4ee4d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-60.json",
+      "bytes": 3,
+      "sha256": "95cf32708a31caa478a0e9141103ac567d85e5186e697e7e0c81f75589999e31"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-7200.json",
+      "bytes": 5,
+      "sha256": "22237b741dfebc1c5052860c62a612ed54547b08b5483e8b216fb33315cf7544"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-nonfinite.json",
+      "bytes": 6,
+      "sha256": "d6e697345ff6b1bac620c8fbeb54ac73f7cb3df67e87b628b7479f51d527ab5d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/interval-280-string.json",
+      "bytes": 5,
+      "sha256": "ff6346637c46a999f28e900b483a1eb2313e29dad6e7db26ee3ac810cd8211ce"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/invalid-calendar-date-invalid.json",
+      "bytes": 619,
+      "sha256": "9d1c3ebe838547238d896537a772c12592c064dd6acfd51cfcd1939ff5b54f43"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/invalid-timezone-invalid.json",
+      "bytes": 240,
+      "sha256": "6dba97e4b653a5e11545e866632e29bc09f8c14f3553c045279b305e6820c852"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/invalid-utc-calendar-time-invalid.json",
+      "bytes": 429,
+      "sha256": "bddd96f8a5b336800d62d2eb155a2a13e711a82fb697ff51d1d63bb305d00327"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/legacy-v1-manual-feed-invalid.json",
+      "bytes": 194,
+      "sha256": "32917473ca4e6e5557a5763da0ce5f4055808ca3773b360aa345ecea16d658b2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/maintenance-ack-retains-unknown-valid.json",
+      "bytes": 696,
+      "sha256": "ae28a225de8037efcd3b34877c120f55b2ea92a4818e5bb94ef9901d0c12f316"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/maintenance-invented-measurement-invalid.json",
+      "bytes": 692,
+      "sha256": "f822f68315dd0d2be82c22550a17fef95d55ba1312957a052e729312547f8459"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/manual-feed-both-order-invalid.json",
+      "bytes": 335,
+      "sha256": "187431b2e660f48b8747934b11976f71b600b1de05291838d677e94cbf3c7583"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/manual-feed-both-valid.json",
+      "bytes": 335,
+      "sha256": "b16a610649d0c26c3c49f6c2aa720cb5b7af79f0e5dc449adba20fb504d7023a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/manual-feed-nozzle2-valid.json",
+      "bytes": 277,
+      "sha256": "232c2a8ae4937db491584709778118e48e8796292a04ab9e5a1bbd62256bb8d2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/manual-feed-recovery-created-valid.json",
+      "bytes": 787,
+      "sha256": "6318341de71c05c68c01e3ab26cf19516473ecc63dac6ab4e11803d7d21394c6"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/manual-feed-recovery-unknown-resolution-invalid.json",
+      "bytes": 788,
+      "sha256": "d40d03531fc7e66c46c666f636ae78f9a8bf4404f5db84e8ee4cf255a84c3433"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/manual-feed-valid.json",
+      "bytes": 277,
+      "sha256": "740fa6d3085f328ecbd66173b430c5ce979e12175d1bd9e5f300bb1bde0b8dc4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/manual-idempotency.json",
+      "bytes": 2045,
+      "sha256": "e8f7c98b5caa753c0ab39a645efea1467143444ca15ad1dc0c65a12fe099967e"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-boot-invalid.json",
+      "bytes": 327,
+      "sha256": "95bb0910f034c00c54851e27b60e2a85b5dc919db6f6bce0f77f657de08ebf6a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-cached-relabel-invalid.json",
+      "bytes": 1950,
+      "sha256": "3e3fa507a4cb2ad94eafacc5a95be12ea44440cb1a60d01ac7447062f6c6a624"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-capabilities-valid.json",
+      "bytes": 1178,
+      "sha256": "26f595cda5272b294310b772e723d29e0822f8812132bfce9cd6506a12cb4d48"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-configuration-valid.json",
+      "bytes": 1407,
+      "sha256": "fb7132432dfdd01e01ba61f57122ce33ce456a6f4001c16383db8e82adf5f3f8"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-do-valid.json",
+      "bytes": 327,
+      "sha256": "91152c9820435daf0e3113efc249b87433fcf9125889d58ee61c1e198ce9f7ad"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-envelope-swapped-invalid.json",
+      "bytes": 809,
+      "sha256": "78bee0fd561432cbcfedb84213f27a1c250993b5bd4e62312ac111978174aa40"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-envelope-valid.json",
+      "bytes": 809,
+      "sha256": "207b642cbea5306cb8b43fd0a83435fdf57d46a929f32c57517495f038f2c137"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-error-valid.json",
+      "bytes": 328,
+      "sha256": "29527033d5f4b75746b4f404c3a4401b6e6df1ff7f6fc8c862698530876c09d5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-error-value-invalid.json",
+      "bytes": 327,
+      "sha256": "9f01cc50bf9127d9477be68cda7dc4caa0d08c8fd659efba85cb21d1412521b4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-feed-history-valid.json",
+      "bytes": 1548,
+      "sha256": "d9001884e905ed3144d091f4fd1c873cda8f31f8bf96215037fddbe204736438"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-feed-unknown-dated-invalid.json",
+      "bytes": 1566,
+      "sha256": "6cc2f9b9e5f2931043d1fa462685c5f044ec4efdeec525441b297b7c792fc4ae"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-feed-valid.json",
+      "bytes": 326,
+      "sha256": "264452faf34233af2dc39b4e69ab0c5f2b3312ef48179c13d85583000ea6780c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-graph-feed-invalid.json",
+      "bytes": 1170,
+      "sha256": "e460d81a569e73b890e2f33d6967d71c481e6f082bcbf51ec4210843fb45529b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-graph-valid.json",
+      "bytes": 1169,
+      "sha256": "ac05f3ab1461e69b8c0a3231a51dad7594a9e3a1bfeb49a7de42eeacab566da1"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-history-unknown-dated-invalid.json",
+      "bytes": 1527,
+      "sha256": "8a67f76bf09c31174fd539d88b25bf0c28bd53adb4c970dffc8c59730daf32f2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-history-unknown-valid.json",
+      "bytes": 838,
+      "sha256": "cef7093f990f6f65541f3847aa82a6723855748685d4ac8060ec122f31ec84d2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-history-valid.json",
+      "bytes": 1533,
+      "sha256": "1848fd01a419a36c2191ac19f243d61462ebf4c960d7e37e432c5778cbb82862"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-live-identity-invalid.json",
+      "bytes": 1539,
+      "sha256": "db467dbd67f9ee6d5121c1e839c2b8758115ddfb260eb74f9891da74a817772e"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-missing-invalid.json",
+      "bytes": 286,
+      "sha256": "7e9333831e0de19c23f557ad5a08df0f79a1ea83b2dbe224986d03b4ccfc7055"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-mixed-invalid.json",
+      "bytes": 1794,
+      "sha256": "2d7588c4ca6f4f82ace00d34ed2af904d1b8d3c610e061f1ef0d90f6cb104ba1"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-new-identity-valid.json",
+      "bytes": 327,
+      "sha256": "12029a775eb659a065cc5159d6b70a143abde018c79d4f2fc27456ea8bcea037"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-null-healthy-invalid.json",
+      "bytes": 2861,
+      "sha256": "86d692a1b8993e14d66e1d68e5f06427b44ba1340c4b89e505436f0f2edd4b24"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-old-settings-invalid.json",
+      "bytes": 851,
+      "sha256": "8efbcddff39359407210162a43da87c4d2d3594ef99a65059f764136edac6361"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-over100-invalid.json",
+      "bytes": 38322,
+      "sha256": "8741b863aa1872be8d5aa150023480a9ea54a61ebdc9bc24e4099009b9fd6cc5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-resource-swapped-invalid.json",
+      "bytes": 3520,
+      "sha256": "f05ea4d781ad5d74bddf07860586d676551d8c71f22720915c6e6b64c3d3731b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-error-summary-invalid.json",
+      "bytes": 3568,
+      "sha256": "f37884c183434d7fca0066e93bdd8b160ce1a140f761f09aad1078dea43fd0f0"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-error-valid.json",
+      "bytes": 3568,
+      "sha256": "0cee380e6203354fa26c5c88f9f096609bad4e0056b0d3596e434018ca974fad"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-read-captured-null-invalid.json",
+      "bytes": 539,
+      "sha256": "7dd9cca5cf371363782c3bbd6db044e48e33200e373e2247c231fa05c91846e1"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-read-captured-valid.json",
+      "bytes": 557,
+      "sha256": "0e3e976276c15f2faf09c338e936ef954551a1c1baf9650ce489ca80205f3ad4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-read-identity-invalid.json",
+      "bytes": 559,
+      "sha256": "1b447add3d2e14fb134317d30244840761da5031e4b51eb646fd5646a09ab222"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-read-measured-null-invalid.json",
+      "bytes": 522,
+      "sha256": "d855cf484c12f26b3bddc2f2f405196d1f912ef72c3b6d8935da0cbf7445925e"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-read-time-mismatch-invalid.json",
+      "bytes": 557,
+      "sha256": "fe1edfdcffc8a971abb33f8bc81d2a89d598fad46dce21750c002bd8e00546b0"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-unknown-summary-invalid.json",
+      "bytes": 3509,
+      "sha256": "61597cc9ac72e9c60f6513aac3ef66749f19cb982614eeffcdcc356b3b3b32f2"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-review-unknown-valid.json",
+      "bytes": 3511,
+      "sha256": "3aa1193fabdcc903e5f26a675c5cb8165d97a3981c2808a4564719e177b7e2ba"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-settings-valid.json",
+      "bytes": 851,
+      "sha256": "8efbcddff39359407210162a43da87c4d2d3594ef99a65059f764136edac6361"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-snapshot-valid.json",
+      "bytes": 3519,
+      "sha256": "f873245017e811781df0a2ce76b88767bd267a229010f8e1d49eba2557fa5d9f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-stripped-safety-invalid.json",
+      "bytes": 763,
+      "sha256": "d32501deac192fcf9381548c45844f211756b530e5581eba2c607fdd2f3e3a35"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-swapped-invalid.json",
+      "bytes": 329,
+      "sha256": "d0c57521e491643cc4722fd7abfd48e1f4cd591c7390b7264af593ae8b8f8b3b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-sync-response-valid.json",
+      "bytes": 527,
+      "sha256": "942d958a2cc70250260a7bbfab18f95ac9b6803c9687cdc72a2a9a9442f7e3f7"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/metric-280-sync-valid.json",
+      "bytes": 1540,
+      "sha256": "70fb301717a4e57c158fab505805ef734a4e3676749d7b9e0617f93bc288622a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/missing-request-id-invalid.json",
+      "bytes": 225,
+      "sha256": "8b7b26bee129dc5f59ee89220b88d144b2fcabeb829a13293b0dd6c5f13840da"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/monitoring-snapshot-valid.json",
+      "bytes": 1714,
+      "sha256": "6e3b5dca84c56b0f4e24c117fa2c7ee4473140358fd91f19a546eb167a3b7aa6"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/next-applied-occurrence-valid.json",
+      "bytes": 588,
+      "sha256": "090d3c1c68e567140d7e2ade10c1ef6e4f608649a97fb1bf8b1e7dd663444a3d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/non-finite-number-invalid.json",
+      "bytes": 280,
+      "sha256": "0acce24b87ea2ab8d50773962b33a169ae98e5e2de52bb555b65e3e64e9a44c6"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-action-extra-installation-invalid.json",
+      "bytes": 166,
+      "sha256": "35e1ed97847e74ef7a0bbc523d13c9d17acb8b7514149528f857dc97a3b4056c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-action-read-valid.json",
+      "bytes": 102,
+      "sha256": "668c1dc20a04f8809443e1ba0ccd1d56c18f6a936405df32a592ff91ddb0ec07"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-bulk-dismiss-valid.json",
+      "bytes": 228,
+      "sha256": "219703fd780c8aa3a5278acc4cdac33868b1f5b0450b121f398b6e6469cdbbea"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-event-feeding-reading-invalid.json",
+      "bytes": 597,
+      "sha256": "5ef44daa2c7dbe416925788d2d995425539e04247a6c703e3d45cc8b95716c8e"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-event-feeding-valid.json",
+      "bytes": 600,
+      "sha256": "e04cd255ae8a7ee12c136933c4ba78bf933662f2ce85b3816b4a6939e091a762"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-event-read-valid.json",
+      "bytes": 607,
+      "sha256": "c20eb72717863f8261e0054a0493feacac31d8ae6fb8fd5e5b047ecd4f1a2142"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-event-telemetry-sequence-invalid.json",
+      "bytes": 641,
+      "sha256": "00d2381eed19a4834ac0effe0fcb0cde75d2b9f47200ef73503075f8169e924d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-history-cutoff.json",
+      "bytes": 1023,
+      "sha256": "e68e330a6051a365e595ff429781975e0f8b63db94b6a0f5f17d0907560a7b55"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-push-payload-arbitrary-route-invalid.json",
+      "bytes": 156,
+      "sha256": "19dfaed3aad1a9c61d73f6ff0ae1dbfc480772b830e94bb0c23d280e36e524f0"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notification-push-payload-valid.json",
+      "bytes": 145,
+      "sha256": "7f4d36d213b4b2f2dd6196a5cb6059b9fe8c06dd8023ff23f0adaf2e86aafb53"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/notifications-page-valid.json",
+      "bytes": 715,
+      "sha256": "be5de15246c5df175ce6036aefb72a4b3175b4de42465cfb86973a5fa72b1f2c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/nozzle-sequence-safe-stop.json",
+      "bytes": 3072,
+      "sha256": "018308d2f1a6d43591e8273a99e65f6905f2391a3c6cc86b89ecc90ab78c8909"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/numeric-timezone-offset-invalid.json",
+      "bytes": 448,
+      "sha256": "fcfeaf1d1e8d745670597e6cbe5072a67654f10fc05b5f58e71334f5b14d6b27"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/pair-request-valid.json",
+      "bytes": 227,
+      "sha256": "888b29dc7723eea9d3fcce2bb23cc8e21ebef0570efe607ae8ddea5e96537c5a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/partial-both-nozzle2-not-started-valid.json",
+      "bytes": 929,
+      "sha256": "0201078a7a215d4fcb94048e15a5b048ea5fbbfd4a544b5aef7b2767b040b5ea"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/quality-null-coupling-invalid.json",
+      "bytes": 700,
+      "sha256": "2fce63fcc0ed29c2041a64ce57ea3b21df41af21cb1dbcdd6c85b09907d9719e"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/reboot-interruption.json",
+      "bytes": 116,
+      "sha256": "952fdef40203465bfb0007e116c828f6e4146d7b11cbbb19c28e2158f673e886"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/reporting-ack-interval-invalid.json",
+      "bytes": 156,
+      "sha256": "12419bc00dd14ffa37742b24020508b319f42535491aa9b8bb023f193d646bca"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/reporting-ack-valid.json",
+      "bytes": 159,
+      "sha256": "95642f21f976db6cdbbed442be2175bb54a92e090ceaa9cdf04341fc40cb79e5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/reporting-null-values-valid.json",
+      "bytes": 207,
+      "sha256": "3f890123b5076ce9b479c0fb47e8cd9706cf26acb0f3593c405e8c283b23b330"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/run-event-continuation-fault-invalid.json",
+      "bytes": 693,
+      "sha256": "0c48ba5561989c902b1a0c2fb7f807243a6d9dd5bf2bf1708994406ebb046258"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/run-event-continuation-step2-invalid.json",
+      "bytes": 694,
+      "sha256": "18b954276a1941b3b947bd14718ebfea2c78903a8418cb8431f4c47064ccd69a"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/run-event-continuation-unweighed-invalid.json",
+      "bytes": 695,
+      "sha256": "c1872d826f50973731cf75e90704d542bb3312801c3d2380da626bc1340205ef"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/run-event-continuation-valid.json",
+      "bytes": 694,
+      "sha256": "3c9cdbd79e86c6abaf69e78351df65003eb1ff61a60a1e9c682e5dd44e2c0a08"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/run-event-failed-valid.json",
+      "bytes": 581,
+      "sha256": "1125ba44d5acc48063ae446ad32f1c78dd5a303165a23659466f097fe4f3f1f6"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/run-event-not-started-valid.json",
+      "bytes": 614,
+      "sha256": "00a90889faed7b11aacfb2193f1da45da617b9b774229064ef924d216a3fb600"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/same-nozzle-schedule-collision.json",
+      "bytes": 597,
+      "sha256": "b5e11013e6a884cf8a8c95959e33887dd4eaf2b45e03633aefd2dfd4cec6905b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/same-time-schedule-group.json",
+      "bytes": 309,
+      "sha256": "0809d8481e20e27eba5bbaa99f251a03d17e74cc087451d15ad4ac9cb5c1975c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/schedule-both-reversed-invalid.json",
+      "bytes": 474,
+      "sha256": "27ae3ea24527712d76233e3645d9b0565de894ef0d2d2c8dae1569b61c016dce"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/schedule-both-valid.json",
+      "bytes": 474,
+      "sha256": "0abe00080785987ef4f7747c663419abd8a6fd6e19740baea3644c4d7a3dfa3d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/schedule-clock-recovery.json",
+      "bytes": 174,
+      "sha256": "fcb41b391854d787c5c4ab76e7d83cfd214e7a20d0d6443c73fcf0052dbe0bd3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/schedule-dst.json",
+      "bytes": 238,
+      "sha256": "0af46ff504ace4900755cb3110c26dd1fb74b213ca445c1332188b5cf4392a06"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/schedule-legacy-scalar-invalid.json",
+      "bytes": 439,
+      "sha256": "4f433e3fe4cebd011ca46c570dccf40a2e4d2b24a72fa1eb6c3af2f6bfcd7e74"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/schedule-stable-occurrence.json",
+      "bytes": 365,
+      "sha256": "daa72b5465497ef4c21e492b48e611ce70f58317cc49f347c32c5fcaf0c0efce"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/scheduled-sequence-admission-valid.json",
+      "bytes": 600,
+      "sha256": "035c35aba86c9e877843954787ec7ea356baa64e9efb53ef39a2f0b09506fc8f"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/scheduled-skip-valid.json",
+      "bytes": 591,
+      "sha256": "135b541fdbecf2da1879cf71cfd702f36fc2fc26657725cc5f43965425c67f5b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/semantic-replay-reordered.json",
+      "bytes": 3011,
+      "sha256": "c9349705dc43b3e04b6ca57d9eee8ac57a882c8a9707ff5d543433e4a7afcc75"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/simulator-capabilities-valid.json",
+      "bytes": 833,
+      "sha256": "0645e4661b81de62521418672187825dce2a47aa121fd9e31a49fc5494bae896"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/sync-duplicate-ack.json",
+      "bytes": 1078,
+      "sha256": "92789710b0eecfc92ed744d01372016c73d042f55d7cef9818562054fe97ced5"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/sync-invalid-clock-valid.json",
+      "bytes": 691,
+      "sha256": "a5130a78dd36246a431256dc2d99389941ee2a4452d9df2a148dcc37fd0c2198"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/sync-latest-plus-100-invalid.json",
+      "bytes": 25876,
+      "sha256": "7d0f7d6dd3ec5a526b28e9d0d830515fb837b6197f70b35915d8acafe5ad2e4c"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/sync-latest-plus-99-valid.json",
+      "bytes": 25624,
+      "sha256": "7e31120bd06a7a48b985c9b80a3228e447de2e6db31816c47aa72ebda0958ee0"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/sync-replay-records-valid.json",
+      "bytes": 1510,
+      "sha256": "4fc23fb0f55fa92dc0b9ac2e3caf2ff6af346aa8873158cb0944748a267cafd3"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/sync-total-sample-cap-invalid.json",
+      "bytes": 25880,
+      "sha256": "d327ed68587b42d84906ce3f32c9b28c5a323978d14194f0f4e7b5b96443d621"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/sync-total-sample-cap-valid.json",
+      "bytes": 25681,
+      "sha256": "5130bad1434f1154fcf5b0ef4ff5e86d739f48661009e42f79944064f006717d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/timezone-case-insensitive-valid.json",
+      "bytes": 453,
+      "sha256": "71a9a26ea043d9d94bd043c331e9231f6c7bfefd01cf859a95b6d810f3b79507"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/timezone-casing.json",
+      "bytes": 175,
+      "sha256": "b3d9794bd9cce3240fdaca818af8b98b7fecb34c95a4fbdddcf73382a0209376"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-command-invented-measurement-invalid.json",
+      "bytes": 753,
+      "sha256": "5e56152e9e613b1fafb3033fdb57e1d883dd7cc900d5e36d70cb87f3e56e7844"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-command-state-invalid.json",
+      "bytes": 760,
+      "sha256": "700fdd8cdf6a4e9c145886a15fac98c47ee7156a585c24cfe05a9ce77333176b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-command-type-invalid.json",
+      "bytes": 482,
+      "sha256": "ec2436c2c12e073654111f07d3970218afc5930d06e2454114770744fb695a88"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-dose-invalid.json",
+      "bytes": 281,
+      "sha256": "1fb0f45dd8d7eb7847afcdc0553524ceba7f2702bfbf715238a002d7816ae1eb"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-event-invented-measurement-invalid.json",
+      "bytes": 579,
+      "sha256": "237bce934be3017033edfaec7bfcae6f12913f1f4679ee9cac7e9449bd279b23"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-late-reliable-evidence.json",
+      "bytes": 147,
+      "sha256": "65db020ae57c8603d0a18ec688f5f9cea5ccf46d97dadb74673dbde280035943"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-maintenance-clear.json",
+      "bytes": 254,
+      "sha256": "a3ba650f0174b317be751adeec3b10f6b4343f1a906086cc5edfcd8c44f20ac4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unknown-nozzle-invalid.json",
+      "bytes": 277,
+      "sha256": "e9841ea1a1585a4dc3b3e45c51aac8e5a7d0f2ed64923f82f5b1fdcc8dcb8b32"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/unsupported-major-invalid.json",
+      "bytes": 73,
+      "sha256": "0e9265acca309d2ddf181594cf4dde3be35c218533393c5006883f95901c0905"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/v2/weekday-zero-invalid.json",
+      "bytes": 443,
+      "sha256": "c4765f94252a4ee902d9afd3f92adab1c1d69a30d62b6463038ed217ff91d2cd"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/examples/weekday-zero-invalid.json",
+      "bytes": 411,
+      "sha256": "f902e26f2ee361cef1f29e16c57689a54fa9fa956cdc81dbf8364abe141eb8c4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/manifest-v1.json",
+      "bytes": 13183,
+      "sha256": "01f6fa3fd9b50d61c94c8a635f3b1945cd9285a5bc23b45fe5271cac9e0ad27d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/fixtures/manifest.json",
+      "bytes": 53486,
+      "sha256": "93c33f33afd51844c32d296f4b80b3aa2689ada6eb863eff3048ce241698f9ba"
+    },
+    {
+      "path": "AquaFeedPro/contracts/openapi-v1.yaml",
+      "bytes": 20108,
+      "sha256": "644253776d6c36c7025224110ea58ba971cc270714ddc5972c81c24b9878192b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/openapi.yaml",
+      "bytes": 50091,
+      "sha256": "a706b454cea25fe99fac0d9141b03e42ceaac4ebcce4dd8f8e940d0492571cd7"
+    },
+    {
+      "path": "AquaFeedPro/contracts/package-lock.json",
+      "bytes": 3458,
+      "sha256": "6c53853dc5249fc485c6b63108d1a3c67cdb277acbb572ecfe2c82ddd74b3e17"
+    },
+    {
+      "path": "AquaFeedPro/contracts/package.json",
+      "bytes": 264,
+      "sha256": "81e401094c6474b67f6b2ead71d0613b8f4b03c047b1f13cfd6553f3007e5953"
+    },
+    {
+      "path": "AquaFeedPro/contracts/README.md",
+      "bytes": 10419,
+      "sha256": "b7f640912aa15421ad400eeb7fbdd0539c1966cdd9bf661e54772dda97c054bf"
+    },
+    {
+      "path": "AquaFeedPro/contracts/requirements.txt",
+      "bytes": 48,
+      "sha256": "3cbe35fab2cd86ab24064beeaf45d0a5a31981045834502db69493760f9146f4"
+    },
+    {
+      "path": "AquaFeedPro/contracts/schemas/app-device-updates.v1.schema.json",
+      "bytes": 3916,
+      "sha256": "6446c40520462eefaa54f60e3e12873c704dd6a76367aa62f81b68261c26cb0d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/schemas/v1.schema.json",
+      "bytes": 36714,
+      "sha256": "eff60359ef512508d4324e67b6d974ebe392d0e199bfaf0bd4d5c210d21c8be1"
+    },
+    {
+      "path": "AquaFeedPro/contracts/schemas/v2.schema.json",
+      "bytes": 147001,
+      "sha256": "72893e606b3c6eedd537f06d1b9dd1f529d5d022b296516ec63caa27c7a05072"
+    },
+    {
+      "path": "AquaFeedPro/contracts/scripts/_build_v2_schema.py",
+      "bytes": 3501,
+      "sha256": "750afbc731541bcd76acacab6a05a88a411607c1f9125ce1248b60cd761d211b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/scripts/_convert_v2_fixtures.py",
+      "bytes": 14172,
+      "sha256": "b90932544d1b7af259098cf7c6f1c615b610ddb89eef909909120d17de631f8d"
+    },
+    {
+      "path": "AquaFeedPro/contracts/scripts/validate.py",
+      "bytes": 44301,
+      "sha256": "e270a82c8a671de17f0319a391f044238c0065805e99108f8174bdad4fe97d0b"
+    },
+    {
+      "path": "AquaFeedPro/contracts/scripts/validate.ts",
+      "bytes": 53019,
+      "sha256": "c7521aa40c83b0fa12f0976014474784a3a8d79adc7d282833fcdbd1c2901884"
+    },
+    {
+      "path": "AquaFeedPro/DESIGN.md",
+      "bytes": 31001,
+      "sha256": "07da21d9fed05f18bf39cb58c49b3737f583d2167192819ce76580d08f1ce564"
+    },
+    {
+      "path": "AquaFeedPro/docs/ANDROID-HARDWARE-HANDOFF.md",
+      "bytes": 18608,
+      "sha256": "c9cab0321a89f0489b396ea6c063c375ceb3feeee10f2842441beddd57dd424a"
+    },
+    {
+      "path": "AquaFeedPro/docs/AquaFeedPro-continuation-checkpoint.md",
+      "bytes": 17072,
+      "sha256": "f56cbc1ae9bcf804fcfdbcde72071c84d19e23ea843fb0f3de1cd23296ad920f"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-11-checkpoint.md",
+      "bytes": 16318,
+      "sha256": "3663dcba2b67b80ea47a220c3a9a5abae450cc4e2fd7b98d403d020c90cba6ae"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-12-handoff.md",
+      "bytes": 15790,
+      "sha256": "c197d79de7ad3ea9dd12e86c674dcdd7240e855dbe1c732e5d39de7258cb279b"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-38-checkpoint.md",
+      "bytes": 41575,
+      "sha256": "f8ff350e71b4da7699821d763462ed10c2bf1031f786660d9de3c4f0d4598c29"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-38-owner-checkpoint-20261004T0136.md",
+      "bytes": 9518,
+      "sha256": "4a8e996c30f8ce14f0965d1dfa750e275af06b1985fe287d4aa1928cfa9f71fd"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-45-ANDROID-BUILD.md",
+      "bytes": 3610,
+      "sha256": "b722e5544549da582cac2c79f5083d6db0eb06c93b0a922e14c6a1fa51bf583c"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-46-checkpoint.md",
+      "bytes": 6801,
+      "sha256": "2c0a3a2305bf070baec6b5308ff4b0206b7ea96e1af13def863e31f41668bec6"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-7-checkpoint.md",
+      "bytes": 3192,
+      "sha256": "4c9c1bfeeb33177589faf0a42db8cbcaf5f352098eaee87b0015490fde0d1e95"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-90-notifications-design.md",
+      "bytes": 19357,
+      "sha256": "701e008be2679e8a9373eccd44465243215ca88385b2791acdddcf712f1720ee"
+    },
+    {
+      "path": "AquaFeedPro/docs/ART-96-ANDROID-PUSH.md",
+      "bytes": 4700,
+      "sha256": "a339b6560558d7986db1544e143906769c19655a43f36a706602ba30377a1032"
+    },
+    {
+      "path": "AquaFeedPro/docs/DEMO-DATA.md",
+      "bytes": 5466,
+      "sha256": "a8ec295f68afad81f66476e193010d4a9e17764f1095091a6a09bc853269dfd5"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/expressive-motion/reference-desktop.png",
+      "bytes": 166200,
+      "sha256": "d2eeff044d5abd59bb6fd6201425da2f6aa58f2123145eb8edb80ca31ebc045e"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/expressive-motion/reference-mobile.png",
+      "bytes": 133433,
+      "sha256": "23b90f3d4c041c54244a34c86526d2c5d5b176ef39247e3bcfc3167e051f8f7d"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/expressive-motion/reference.html",
+      "bytes": 25123,
+      "sha256": "b269982946301f3f8fad08ac133eb23e264cb457985909cfd068c72887761f65"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/assets/aquafeed-pro-app-icon-v1.png",
+      "bytes": 925191,
+      "sha256": "4bbaf18559fa32798be3ba073c692c2171d865e28a4d0b1b5073f1d31bf1961d"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/assets/aquafeed-pro-logo-v1.png",
+      "bytes": 305092,
+      "sha256": "9022e3b5f9f0b7a8fedefb9a41f9c3ba65818b7de0f07490de838186c9e55414"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/Device.html",
+      "bytes": 12633,
+      "sha256": "c421b6ba09432faaadfd6f5f6913d6f0066572c3ec591631088582bd210c3b17"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/FeedNow.html",
+      "bytes": 13941,
+      "sha256": "020472ccf867609895499a4f4cc5e4f7a34ea9da6fc440ea0462ccedc2675f8b"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/History.html",
+      "bytes": 18882,
+      "sha256": "eeafdf295a509412f2f73c219ea49e522475da0e7517f7763e95dcc023b0f104"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/Home.html",
+      "bytes": 23872,
+      "sha256": "637421df173d6c6c171d964713ee844fe47e7d4bfcdd96619f3e938b4f27592a"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/Kit.html",
+      "bytes": 76693,
+      "sha256": "1feafd1952088a2dabef9b94a6d21a039f8edaf6f3f227c8accf775dacf74009"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/Launch.html",
+      "bytes": 1868,
+      "sha256": "a9a6e6231e467f15ed958ee13efc77eeccbdb25c6f9ec5b3d016b13c34ac8736"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/README.md",
+      "bytes": 8303,
+      "sha256": "be4a5371cbcb859793fc7fc3df3b5737a58c76cce98f3a5a56ff8377499d834b"
+    },
+    {
+      "path": "AquaFeedPro/docs/design/mono-ink/Schedule.html",
+      "bytes": 18420,
+      "sha256": "6b0090f6b40073a28f02a93db2eedf78f740c5926eaba5b8c54de4d4bdc934ba"
+    },
+    {
+      "path": "AquaFeedPro/docs/HARDWARE-DEVELOPER-HANDOFF.md",
+      "bytes": 47935,
+      "sha256": "68f3f5aae4f693f9ce51b3742ad68a5efd11f2008bb2d3d898d6a2ba67c2fbe9"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/ACCEPTANCE.md",
+      "bytes": 22018,
+      "sha256": "ef157754a82afb2c2259e3b199824c38bb259435d568067bd3b81cc049f3f3be"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/DECISIONS.md",
+      "bytes": 8127,
+      "sha256": "969e1708a103e6689d10e4ba06e471b9787ad78ee7e1a35aa405de83bccada0c"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/01-first-sync.json",
+      "bytes": 646,
+      "sha256": "708a01a130cf43e9bedb3a18ca23d649070079e79123f446830357e0889fdb0f"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/02-live-sync-do-unavailable.json",
+      "bytes": 916,
+      "sha256": "43acadf0cb221f84f0945be3c5f2d1b37fe8bf8e669bd3afeec7c83939c79ca9"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/03-sync-response-with-command.json",
+      "bytes": 1176,
+      "sha256": "0ab38bd773b40eca496336d7ff74648c69f241568422015bae01a0667941995f"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/04-configuration-both.json",
+      "bytes": 787,
+      "sha256": "9cd1ea2e0a4992486dda5f05014c7aa15246ed05fad080afce0e6eec8bc4be21"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/05-wait-request.json",
+      "bytes": 114,
+      "sha256": "6b9414be1b515e40046df20a9d4f1b7672c19f9b27687ccfeace29bd4f22f252"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/06-wait-response.json",
+      "bytes": 147,
+      "sha256": "c9da2f075014d7ad706cc260e5ecde43bca2fb011d8f9345041b1d03258308d0"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/07-pairing-window-request.json",
+      "bytes": 86,
+      "sha256": "a8d986a64a676d613102c3542b68a18be52e651722b97d785782745f278aecd0"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/08-pairing-window-response.json",
+      "bytes": 225,
+      "sha256": "5d9168a0cd6f4a0a8474c235c9dc3832d21a04d9d0b516859dbb0abdff4c8190"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/09-manual-both-events.json",
+      "bytes": 4505,
+      "sha256": "0e7dbeede5bacaaeda79cc3f2f992e5818492bdd41afd158b312a223244fc116"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/10-unknown-event.json",
+      "bytes": 704,
+      "sha256": "8233293dfd58941ce8b11910fde1b461248e6b2fb6d0260e7756515cce90f25b"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/11-maintenance-event.json",
+      "bytes": 915,
+      "sha256": "19e2aac667d5cbf5114f6424c7a906de6c7075d4416c1c37520ab5fa7431b8aa"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/12-scheduled-accepted-event.json",
+      "bytes": 709,
+      "sha256": "0ca37deca4c8fc5dc48fc3ec6921d0b12b62685327bb69ea3d9e7024c1a12454"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/manifest.json",
+      "bytes": 1828,
+      "sha256": "53d10e6efad86e70471d3a9e4edefef5414cfef400a1604a393c377646ec1e6b"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/metric-280-configuration-valid.json",
+      "bytes": 1407,
+      "sha256": "fb7132432dfdd01e01ba61f57122ce33ce456a6f4001c16383db8e82adf5f3f8"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/metric-280-sync-response-valid.json",
+      "bytes": 527,
+      "sha256": "942d958a2cc70250260a7bbfab18f95ac9b6803c9687cdc72a2a9a9442f7e3f7"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/metric-280-sync-valid.json",
+      "bytes": 1540,
+      "sha256": "70fb301717a4e57c158fab505805ef734a4e3676749d7b9e0617f93bc288622a"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/examples/reporting-ack-valid.json",
+      "bytes": 159,
+      "sha256": "95642f21f976db6cdbbed442be2175bb54a92e090ceaa9cdf04341fc40cb79e5"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/inspect-supabase-catalog.sql",
+      "bytes": 1032,
+      "sha256": "6beb90489d177e142fb73ab237aaff1e2e5a8c40a9bf3575b28de08c501a2c7a"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/PROTOCOL-REFERENCE.md",
+      "bytes": 37782,
+      "sha256": "2401fb6ea00ee18fb2d696c3361b2de8552510a3a1b5ead759bde7476f9b6708"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/SOURCE-SCAN.md",
+      "bytes": 5800,
+      "sha256": "44d91191593dfe24092a4011063a995529341c92feef28d268aa295e2056e4ab"
+    },
+    {
+      "path": "AquaFeedPro/docs/hardware-handoff/SUPABASE-TABLES.md",
+      "bytes": 18241,
+      "sha256": "f2b4d8ea0062a10f06527bf78448096e742843a79e602814c5c4bfe268be60ad"
+    },
+    {
+      "path": "AquaFeedPro/docs/MOTION_ANIMATION.md",
+      "bytes": 27975,
+      "sha256": "4e708d3a3cb3b94c8ba3bedbcf12ed1fe15c1897cc40853909a50885c791ecb3"
+    },
+    {
+      "path": "AquaFeedPro/docs/operations/backend-acceptance.md",
+      "bytes": 14493,
+      "sha256": "aa08d2514d7b514210ba80bb9b9481e0e7cdd12281f926b9668ee92957572dcb"
+    },
+    {
+      "path": "AquaFeedPro/docs/operations/backend-migrations.md",
+      "bytes": 5458,
+      "sha256": "df0ac1f8f4567d830af8639d8eb13b902af7b72099ddbbaa821ebd74646f2fcb"
+    },
+    {
+      "path": "AquaFeedPro/docs/operations/backend-recovery.md",
+      "bytes": 3804,
+      "sha256": "1614d8f099ce41bb8d36d6c9d5be5341c8c53466d0aa2639c33b9b98553031d6"
+    },
+    {
+      "path": "AquaFeedPro/docs/operations/backend-release.md",
+      "bytes": 10583,
+      "sha256": "8aacac1f893793739689cce98dccc5242ac0fd5e93cd27c1dd03ad863294a195"
+    },
+    {
+      "path": "AquaFeedPro/docs/operations/push-readiness.md",
+      "bytes": 13598,
+      "sha256": "3075abf0d04f72c1adf890e1efe118c34631a183ca1154d86e1d7620eb1f563e"
+    },
+    {
+      "path": "AquaFeedPro/docs/performance/fluidity-animation-audit.md",
+      "bytes": 29820,
+      "sha256": "b4d70404246253ecbe1157918238d40357178de4a8b400658bf69fbc6fab08e4"
+    },
+    {
+      "path": "AquaFeedPro/docs/performance/fluidity-navigation-audit.md",
+      "bytes": 31124,
+      "sha256": "a59ccd6cb7c4562e1da32da6254267fae09cf84f03b340bf716da3f1ce719297"
+    },
+    {
+      "path": "AquaFeedPro/docs/PREMIUM_UI_UX_ACCEPTANCE.md",
+      "bytes": 14487,
+      "sha256": "57da87e8048c89b599a5cc9599356f1ca4ea69e4de37fee2a0b0879e8d55a6ad"
+    },
+    {
+      "path": "AquaFeedPro/docs/PREMIUM_UI_UX_TASKS.md",
+      "bytes": 19763,
+      "sha256": "482b4c1854d75fb16774c1421948cc806bbd29101da0d0cf9ce581b3018261b9"
+    },
+    {
+      "path": "AquaFeedPro/docs/requirements.md",
+      "bytes": 27464,
+      "sha256": "3e0b5930974c470f8afeb9461137e2146a041d5cce39d19f661ea9f4ed04794e"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/plans/2026-11-02-expressive-motion.md",
+      "bytes": 13767,
+      "sha256": "cfd28d35a4cb443c996b63ec06c3b12de49447b60ff2de288f4dbd269416a78f"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/plans/2026-11-03-fluid-navigation.md",
+      "bytes": 5931,
+      "sha256": "cc7217d511da29a40ddf3e3c203d5075757f40ac6b6b5f484bb0e2cfe28c11be"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/plans/2026-11-03-owner-review-refinement.md",
+      "bytes": 20262,
+      "sha256": "e27400d2ef4092e00f93b99170ceb064c86a5c8d25d5e06a76a29e220061f1b8"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/plans/2026-11-13-backend-improvement.md",
+      "bytes": 48610,
+      "sha256": "19b22bc41f799eee935229a20ed35515c3f0a7cd3caac2e2261af626e164c768"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/specs/2026-11-02-expressive-motion-design.md",
+      "bytes": 9229,
+      "sha256": "176df880eb2643f047654e937b284b3ad9a9d136afcebb44bdd84a528e9fa466"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/specs/2026-11-02-premium-ui-ux-design.md",
+      "bytes": 22381,
+      "sha256": "78ef7cc0b6a84f6617463039afbdd31ec5407482366e4987bfb0fbb8d10ccdb3"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/specs/2026-11-03-owner-review-refinement-design.md",
+      "bytes": 12471,
+      "sha256": "ed59168d91d5d82f78507a6ab4cb89c1851068c8487fb950f23958b99fac3364"
+    },
+    {
+      "path": "AquaFeedPro/docs/superpowers/specs/2026-11-13-backend-improvement-design.md",
+      "bytes": 6335,
+      "sha256": "ee5f856fd0947f776abb293b016ef26cb294d054c5cd77e45273b771710544a0"
+    },
+    {
+      "path": "AquaFeedPro/docs/toolchain.md",
+      "bytes": 8296,
+      "sha256": "506020457d2b11eb343ebe8637ede829712215ae26d1931a94bab20e68773b50"
+    },
+    {
+      "path": "AquaFeedPro/mobile/.env.example",
+      "bytes": 64,
+      "sha256": "30a92c7b79e393222b3094dcfc27f8eac6acfabac408bbdac883d9a1173cb508"
+    },
+    {
+      "path": "AquaFeedPro/mobile/.gitignore",
+      "bytes": 449,
+      "sha256": "1044ca3cb6bbe9ef040cdad2c9314bf75d93129778690378f2f9e710e1fe23d2"
+    },
+    {
+      "path": "AquaFeedPro/mobile/.prettierignore",
+      "bytes": 67,
+      "sha256": "df4cd50390ef5ddaf277aadcf795aa4ec1b70d31e260aa9a2cb6ab9fd1275fee"
+    },
+    {
+      "path": "AquaFeedPro/mobile/.prettierrc",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "AquaFeedPro/mobile/.vscode/extensions.json",
+      "bytes": 50,
+      "sha256": "f54cd822dce0af53953015f71ce04f91d4fcec4ac02ecb28658d636004c4bbce"
+    },
+    {
+      "path": "AquaFeedPro/mobile/.vscode/settings.json",
+      "bytes": 152,
+      "sha256": "c9d2a3300e5453b399d9a092a29aabb67adfc59623abd5b03b1143557386c39c"
+    },
+    {
+      "path": "AquaFeedPro/mobile/AGENTS.md",
+      "bytes": 2598,
+      "sha256": "b7d381dd55800d242252e8bf89a40b026586d254e34908210931bc35582396a3"
+    },
+    {
+      "path": "AquaFeedPro/mobile/app.json",
+      "bytes": 1708,
+      "sha256": "0130fa01ef087983519aefae7fa8670baf2cb2a4a87fd74209d4c75d4c14e5ec"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/expo.icon/Assets/expo-symbol 2.svg",
+      "bytes": 608,
+      "sha256": "ad117d20fd819f4ec71876ce09c0e8b9275b1f20c5ec3c9d7d1914977ceffec6"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/expo.icon/Assets/grid.png",
+      "bytes": 53681,
+      "sha256": "8247d79a2b31328fe4e330a973e6fae16924ed9aebd72c64d464d6856ab18c72"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/expo.icon/icon.json",
+      "bytes": 706,
+      "sha256": "3af0266c3ba528c7b6d7acab596fd9d782e49532803632bc6ebab32043333b9d"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/images/android-icon-background.png",
+      "bytes": 6492,
+      "sha256": "91e608b09a05e26d47d9f2448e3eb18e36a6e62149c10f1d3aa8abaf0ee49e19"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/images/android-icon-foreground.png",
+      "bytes": 64787,
+      "sha256": "d5a52e2ae6be42a3a84b262dd4cff92055838f0e35cbb88c88da529281db0bda"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/images/android-icon-monochrome.png",
+      "bytes": 64787,
+      "sha256": "d5a52e2ae6be42a3a84b262dd4cff92055838f0e35cbb88c88da529281db0bda"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/images/aquafeed-app-icon.png",
+      "bytes": 925191,
+      "sha256": "4bbaf18559fa32798be3ba073c692c2171d865e28a4d0b1b5073f1d31bf1961d"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/images/favicon.png",
+      "bytes": 2435,
+      "sha256": "04cd0f001f48b7622daf5b00d12b4fceace91669586d4016b5c93ab67add63ce"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/images/icon.png",
+      "bytes": 670979,
+      "sha256": "cb19da7141180acf0bbb48f5767821af864661090d8e714f033a08a5e5d8f5c0"
+    },
+    {
+      "path": "AquaFeedPro/mobile/assets/images/splash-icon.png",
+      "bytes": 64787,
+      "sha256": "d5a52e2ae6be42a3a84b262dd4cff92055838f0e35cbb88c88da529281db0bda"
+    },
+    {
+      "path": "AquaFeedPro/mobile/eas.json",
+      "bytes": 505,
+      "sha256": "e84b102fd53e7534a5dd2646b47c66509c77bc2a6571b01642c4e35a31e9d95d"
+    },
+    {
+      "path": "AquaFeedPro/mobile/eslint.config.js",
+      "bytes": 237,
+      "sha256": "60af96746398b86cc79a51b45b37cbd202cac9596eb58950772f6c35a0b852a8"
+    },
+    {
+      "path": "AquaFeedPro/mobile/LICENSE",
+      "bytes": 1106,
+      "sha256": "fb3ca4a837f5779e83cef89b78253a8949cfb9429c340309f62d0465ec6610b4"
+    },
+    {
+      "path": "AquaFeedPro/mobile/metro.config.js",
+      "bytes": 2079,
+      "sha256": "b8123048186678c73290129286e78210aafd6a333245edcd83858210c5b6c2a2"
+    },
+    {
+      "path": "AquaFeedPro/mobile/package-lock.json",
+      "bytes": 466235,
+      "sha256": "42f99580fadee98271853c7e6e5ee3f52d3bc9438a3acd43feab1454b20bffe7"
+    },
+    {
+      "path": "AquaFeedPro/mobile/package.json",
+      "bytes": 2869,
+      "sha256": "db6ee3fea3fd6534a5c4d0737558330fc3570aefbb347671f10c80c4d6d77427"
+    },
+    {
+      "path": "AquaFeedPro/mobile/README.md",
+      "bytes": 2053,
+      "sha256": "5b34a79d1e38e78d5a4edfc0b29a1e825f8c43b0190668f8bc2d81a0b2cdfcac"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/build-local-preview-apk.ps1",
+      "bytes": 4934,
+      "sha256": "c100303993bb5fc0f50b2b618d71d1e638521fd78759b3e69d37b8889cc480ba"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-alerts.mjs",
+      "bytes": 13343,
+      "sha256": "fc4cc34858a708315843b79497b267bd55b3294412a5ecde26ae7b959ac437f4"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-art27-monitoring.mjs",
+      "bytes": 31081,
+      "sha256": "eaba72a300a14a3f89519df13c9ca24e69fee27b8d1f2122cb6b21ab21617d83"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-art31-api-parser.mjs",
+      "bytes": 19377,
+      "sha256": "e8b69dc6ae24b45320ad3e8417b401548f9d82167fb7c24152e1b5596e360d89"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-backend-update-budget.mjs",
+      "bytes": 18210,
+      "sha256": "62fe9a6526cd879657fcf800bbfd17c140c5e139eb54696300d46f2be260e51c"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-button-state.mjs",
+      "bytes": 887,
+      "sha256": "927594d2d5a8c6c1cc15d58b07a4ce8d499ff7139343be2747b0ef5fa6222389"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-device-access.mjs",
+      "bytes": 44266,
+      "sha256": "5cc687a9ec099cb0073d82003037425499e30f02ee72978579a90ab168265ae8"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-device-updates.mjs",
+      "bytes": 50813,
+      "sha256": "c25426b3e8135a1787f339f23d9a82f053d499cad47e0bc8bdc6a07c6b2d2f53"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-error-text.mjs",
+      "bytes": 593,
+      "sha256": "9dc11220a1f514768916c9af2f6e89c12c56454969bbb6884b2abfb1ce45b76b"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-feed-status.mjs",
+      "bytes": 18717,
+      "sha256": "264459bfadd0bef1f9a28910d6fdc24f94036eae82dd40f619f5d1c5ad5bbd7a"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-manual-feed.mjs",
+      "bytes": 42247,
+      "sha256": "b7fa5e52a4b91931c4691171f07af021f92bc8ce767ed6c00fbcc5db3a0b9d8e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-monitoring-history.mjs",
+      "bytes": 7825,
+      "sha256": "aac56b48285c6454b066993b651cfe5cd487345b60522b2c9a17667d2da7d411"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-monitoring-time.mjs",
+      "bytes": 2403,
+      "sha256": "5e7f8864f795baa44922888455a212554d14e103eacd423cf4b4b8463d786df8"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-motion.mjs",
+      "bytes": 78299,
+      "sha256": "5f08927d2bf7b74a5d3ea8fa6946517922ff73da17c965416224736327affb77"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-notification-controller.mjs",
+      "bytes": 12029,
+      "sha256": "6c44f6527d56abc64c4b01da734e161920efe8e55d1b3af0f8cf4552c207efef"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-reporting.mjs",
+      "bytes": 58684,
+      "sha256": "b572463499e043967e69417124d7354eeeb476522ad0229960a0dad387a8669a"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-review-connectivity.mjs",
+      "bytes": 19288,
+      "sha256": "e84c10f059ff846f56968432215f28fc5e99a1c89b3a21fdad64e7104fc933dd"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-review-responsive.mjs",
+      "bytes": 17874,
+      "sha256": "2274dff3ec47173402c71a72df7914325d567b30cd29ebac1ce07c191e7495c7"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-schedules.mjs",
+      "bytes": 19335,
+      "sha256": "36e4a50efe84c1c5e787a3ba9c42f62753ca5717aafa00d467efcfb0ec4175d0"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-t08-dashboard.mjs",
+      "bytes": 11194,
+      "sha256": "5e65f86bf54609320282d251bc04a7c3dd8f7efb71e985674df57544c091eae1"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-t08-device-alerts.mjs",
+      "bytes": 16605,
+      "sha256": "b6275c1c6e4b5e0a929525b1bd656b7563574b52543a07fba306aaf31b0ac271"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-t08-feeding-readers.mjs",
+      "bytes": 14049,
+      "sha256": "b45e137bfa3ebf26496e97923006ec7effc1f4f98857655d133f623d39170288"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/check-tab-scrub.mjs",
+      "bytes": 2777,
+      "sha256": "7f80e57852c351ab1c4481f1ee7ecb38e04adfa071a8502ffe7c4bc8a194ed83"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/fixtures/metric-graph-microseconds.json",
+      "bytes": 1186,
+      "sha256": "493c2eba9aa40a122e94ce0a8cf7c1ffec02f54a051c54bbb80d001bfdda879e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/pack-local-android.py",
+      "bytes": 1195,
+      "sha256": "34dac558eca728117ce13103358877bb273b85e1cfa11630a9b0e2498095f903"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/reset-project.js",
+      "bytes": 3712,
+      "sha256": "ba6fa92873b884620c1d57e2456f343ea0ab6443bc513a9856a93c26262a8f7e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/sign-local-apk.ps1",
+      "bytes": 2116,
+      "sha256": "0b6be3b4f6988f1a6f5be40a9584b1ebec9bbe7760cc5b16b270204298da9143"
+    },
+    {
+      "path": "AquaFeedPro/mobile/scripts/sync-preview-apks.ps1",
+      "bytes": 4889,
+      "sha256": "9bf07655f51847457b1dfa9bd275d2a7ed45dc669f6e83edeecbecc56cfcfc8f"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/(tabs)/_layout.tsx",
+      "bytes": 16565,
+      "sha256": "cbdca4cbd8b09b89ce021460f110a5ac12710949ceb012a32f20717b9d0b67c6"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/(tabs)/device.tsx",
+      "bytes": 12601,
+      "sha256": "ee058c8b9fc07ef132ff873c7559903b8f8b61902e51f8e235e564469eed61cd"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/(tabs)/history.tsx",
+      "bytes": 20778,
+      "sha256": "48e7165144ca6e17be70a5ad9b68ab58e5aa1056650128d0cdd068aade81b0cd"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/(tabs)/index.tsx",
+      "bytes": 49609,
+      "sha256": "8a9ffe1976894822e0e2fb7b8f5220494e6b3d344e2caba4e51e87e79df2927e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/(tabs)/schedule.tsx",
+      "bytes": 29537,
+      "sha256": "17100e262ea82809bce6430ccfeaa5cc64d5421ca5658c56a78d2313669b64a2"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/_layout.tsx",
+      "bytes": 5373,
+      "sha256": "4b2e88e8a5fc0aaf6647c29a06bcfe15e5d2fb8ae4d5f2713cade5d0d6a68b04"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/dev/components.tsx",
+      "bytes": 15715,
+      "sha256": "f4acc194db209150bc3f662f6ecfe7ce6dfb529038ba12f53d034b9f37e2b5ca"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/devices/[deviceId].tsx",
+      "bytes": 19841,
+      "sha256": "2e467c81436aef6f8bf4ee915e99d79f105e9670b5f62694f8991596fe27b422"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/devices/add.tsx",
+      "bytes": 22144,
+      "sha256": "235eb60aa4f65d5ecbea8b7571c448a8b0b6eb5cbf7751b8659bf989a264a263"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/feed/confirm.tsx",
+      "bytes": 32752,
+      "sha256": "1c2ab2cc2ea10e29c088cb7c40c175baea110505b88adc39d446486522a4ce79"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/history/[runId].tsx",
+      "bytes": 13691,
+      "sha256": "42c24d798b748a6954a29314be7ce7c8a4534413a079e936d5414457810a697f"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/notifications.tsx",
+      "bytes": 6402,
+      "sha256": "fc7ea4180441436771f504d41c535368c3f974364489b3d163d61e67d145924b"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/schedules/[scheduleId].tsx",
+      "bytes": 359,
+      "sha256": "7c0a38dd9fcbab38b4831dd069b79a678c32988a4bbf11a42f871037ffe17e1c"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/schedules/new.tsx",
+      "bytes": 141,
+      "sha256": "698f2210a28ef8f5a430b71b0a62ba6ea501cc43b2486385e4402795ae20bf04"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/app/settings/[field].tsx",
+      "bytes": 12308,
+      "sha256": "d715b182126779a8af64753d433cbf33641ba3301ea9f5bc2091c621535130a9"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/app-shell.tsx",
+      "bytes": 12708,
+      "sha256": "fdc19b8a2d3d7fe08de041a5a57dfbe28348d858c8f58bc33910b1ff7b97cc51"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/bento-kit.tsx",
+      "bytes": 55822,
+      "sha256": "84d6ecc14f9862179ca823c4d4da89d04070206af12e7b88ac11b14cfa5401e0"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/button-state.ts",
+      "bytes": 412,
+      "sha256": "7f8a5ca2ebe124de812d0bfda2b40b1b6c8c8c6050cc60d4176740bab790ffe2"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/date-field.tsx",
+      "bytes": 4427,
+      "sha256": "f03482a7726f8ce46106503eb4cdfd38559c6a1959891636002e1870e99d61d5"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/feed-status.ts",
+      "bytes": 7110,
+      "sha256": "94d3d0d4bf0aafd6648e45a8ec9f6e55c78c865d5bbccd3e8e42e9f1298f7c5f"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/history-status-select.tsx",
+      "bytes": 4944,
+      "sha256": "866506d09a5369421d45b1a06b4846b6b803446f8a1422a16da985df667b4812"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/motion.tsx",
+      "bytes": 20236,
+      "sha256": "ffac89749ffb1fe11a9ee4a7715c366ae3a7023a8ee4425fea79f28047c546cd"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/schedule-editor.tsx",
+      "bytes": 27940,
+      "sha256": "c6f29121c93b3ac72f14b82d259022456f3e9a40dfef62ab5dd8af035b1e32ba"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/schedule-repeat-select.tsx",
+      "bytes": 3862,
+      "sha256": "73f1aafac84e0cf587ed452559281e898ba5ee03950c7fbd594cc585e239fe69"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/schedule-time-picker.tsx",
+      "bytes": 8541,
+      "sha256": "8d2feb94ceeb5dfb126606df8730625706c42079d30b86d8f2de284767bd1bf2"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/components/tab-presentation.tsx",
+      "bytes": 6103,
+      "sha256": "b0efc94031d320a9da4ab17ca82a48d90f5ffd504a33f2dc1483d06b8b87a636"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/constants/theme.ts",
+      "bytes": 3808,
+      "sha256": "b04139bbced4d5376000e090917fd0edc5ae44b28bfb64f4c648aad5f064f642"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/alerts.ts",
+      "bytes": 26421,
+      "sha256": "18611964a317fd941516c439781c00a2a72b5d010081df4eeb1d1ee5ee685fdf"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/device-access-state.ts",
+      "bytes": 6961,
+      "sha256": "8c73f4e8b98717a5ac745da2a89365286a6daf3f9caed543da77720b170f6e9e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/device-access.tsx",
+      "bytes": 71044,
+      "sha256": "09fe559c82fb49eee71d8a1e869ef90aeb86d06b823aedf8850670d6dca3fb32"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/device-changes.ts",
+      "bytes": 2750,
+      "sha256": "30fbe5d91a228930d0403f607526615aa947e5ff1f331c4bb2340578bbcaa61d"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/device-update-state.ts",
+      "bytes": 3821,
+      "sha256": "85c7c0dc0d6750b759ac7634e143e8facaa955ead884461290ef655df6a9f728"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/device-updates.tsx",
+      "bytes": 12717,
+      "sha256": "cf3a908cc90602894ef3e4db4b08f0288f36a9df3bbd3ed91c05cf729818f4d5"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/error-text.ts",
+      "bytes": 382,
+      "sha256": "b5edcd27061bfb341b152d5f50e38c89ab715dcedd280f8f39e55003a9d2c40c"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/feeder-settings.tsx",
+      "bytes": 23837,
+      "sha256": "65a528c77cca08da3316b0546e52dddc521747aca336a1fb6e09c186f8606f8e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/install-crypto.ts",
+      "bytes": 375,
+      "sha256": "b78737e21f30d7c0cb03ca7e1c35d178feae9808b04e964dd8d0781060e3d29a"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/manual-feed.ts",
+      "bytes": 26869,
+      "sha256": "eba9b110f9f6586d8bc0018b4568313452905c0b888f208e762560a57a42501e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/monitoring-time.ts",
+      "bytes": 1672,
+      "sha256": "334187d5e9228d6cf57556a494fba9425ef5492681d9e95488cec1944cfc126c"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/monitoring.ts",
+      "bytes": 37163,
+      "sha256": "47fd0b37c46334bc92306576a7bb652a52c2c0bfecfd97b78391550bfbecdccc"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/notification-controller.tsx",
+      "bytes": 19227,
+      "sha256": "9496f9afd03e5f48b57295b9b5f949832e6dcc0cdebd17071d892b1d0f750dca"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/push-payload.ts",
+      "bytes": 949,
+      "sha256": "ba7e4b7656d3870f89aa5f08685f6fc794db8966df57340ac2f6998966d86e86"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/schedules.ts",
+      "bytes": 30402,
+      "sha256": "8a6d0b78aa30fde150cb19149882dc244351f56a7e360fa395ff0b2494743d2f"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/secure-session-storage.ts",
+      "bytes": 4508,
+      "sha256": "20ed04a62eea63bd82fcaa228549c6118aa2dc0938cfa044d99093df7999840b"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/supabase.ts",
+      "bytes": 1634,
+      "sha256": "a442959e46ec350079d42693f748fc17947cb5fd5cdb3e97f570063a79b2580e"
+    },
+    {
+      "path": "AquaFeedPro/mobile/src/lib/web-secure-store.ts",
+      "bytes": 916,
+      "sha256": "bb3c5816f813711765074797549cfce4f39508753720595dc8ad6dd99e6d6470"
+    },
+    {
+      "path": "AquaFeedPro/mobile/tests/device-updates.vitest.ts",
+      "bytes": 7463,
+      "sha256": "9f521e997f56a9780bcfb8012dd2089c90584eb6cb6299195f09895411519a7f"
+    },
+    {
+      "path": "AquaFeedPro/mobile/tsconfig.json",
+      "bytes": 600,
+      "sha256": "d9f99c16c87c503a8994e22057bd160cd462998b42fed3ad02c58bd29b700e8e"
+    },
+    {
+      "path": "AquaFeedPro/planning/DELIVERY_PLAN.md",
+      "bytes": 15951,
+      "sha256": "b015cfd3d39af3dbcacf0b753164b864b0a7ce0ab66af0496188baeb429c65cf"
+    },
+    {
+      "path": "AquaFeedPro/planning/linear-import.json",
+      "bytes": 155386,
+      "sha256": "e062c62fee17ad5645d7f610ed04e40bd5dbf2d95331b69a3b75e3987b69500c"
+    },
+    {
+      "path": "AquaFeedPro/README.md",
+      "bytes": 2466,
+      "sha256": "6dcee99e00f391734e1b3963bdc216e9dca524822fa00d33b87357d9efeeea29"
+    },
+    {
+      "path": "AquaFeedPro/supabase/config.toml",
+      "bytes": 162,
+      "sha256": "27e301e4784acdfcfc0ff3ec768c1d9bf20ff39c7db5811b0112f89a742d4e49"
+    },
+    {
+      "path": "AquaFeedPro/supabase/database.types.ts",
+      "bytes": 41409,
+      "sha256": "f38fbbda7b780efeb33f547a4e4d44664a14216668e7acef6bd53bc92712a561"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/_shared/device-access.ts",
+      "bytes": 6795,
+      "sha256": "f154989e820ffbcffa75c124f71c8763ee247957502bb8a4aaa4a8289009642d"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/_shared/history.ts",
+      "bytes": 3041,
+      "sha256": "2eb6481c6e697721328ca01d1076d9c77aaec178876e5d706bcb90be2a40df11"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/_shared/push-sender.ts",
+      "bytes": 15704,
+      "sha256": "4864caa11aae75e69e6384bbfeb299b328550c110cd050868159c8708e710f6f"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/_shared/telemetry.test.ts",
+      "bytes": 10900,
+      "sha256": "fd6b68b41a76f2c9b3c9a03a694e3e1042f7b13bc8a2bf316a9bcf3c498e69d3"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/_shared/telemetry.ts",
+      "bytes": 13219,
+      "sha256": "6f4dec06b396a9b164b4062d20cac9a648d6cfa75b43b21f56cdfac23239d13b"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/app-api/index.ts",
+      "bytes": 100123,
+      "sha256": "25a6b276fffb7b47f0e5ca6400b1d2c9e69316d096ca7137a17b81894b60fbea"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/device-api/device-sync-v3.test.mjs",
+      "bytes": 11572,
+      "sha256": "98d8ec86652db179db90f57f0bb25e7c04faa228c64cb1002f1e044e10fe7c68"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/device-api/index.ts",
+      "bytes": 34922,
+      "sha256": "a98d81dceaa987e75c13de1f8c9ed74a35d119d0bc14208de2adb2c10908bd26"
+    },
+    {
+      "path": "AquaFeedPro/supabase/functions/push-sender/index.ts",
+      "bytes": 880,
+      "sha256": "05ff37263582a94eaa929bb3db507605d4beb9d38dfc3315edf338887bbfc8e6"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261002194139_art7_two_nozzle_v2_secure_data_foundation.sql",
+      "bytes": 28222,
+      "sha256": "f65546e1acf59b74f9b639b2ee954f1790c6552a83790de77860c9b301958187"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261002205502_revoke_public_rls_auto_enable_client_execution.sql",
+      "bytes": 1151,
+      "sha256": "c69d34b1747f833860a6a7061652b3df26d03c9a111ae8dd3545d297db387087"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261002213633_art38_pairing_and_access.sql",
+      "bytes": 18037,
+      "sha256": "792e3f920e8363a3083959e3709ddcce7f92ad62fd872e5ee4c491fab2b5bae9"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261007065452_art31_manual_feed_execution_history.sql",
+      "bytes": 47991,
+      "sha256": "49d82171a4d9bba6eb5a8031e6080180441c964cf55f90671ec44b51cb94bdf9"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261009070000_art31_stop_accepted_remainder.sql",
+      "bytes": 1793,
+      "sha256": "1b323ea99157231125d295cc13941d2dedf3a9ad7114d578307803d31af42b0b"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261009120000_art33_independent_nozzle_schedules.sql",
+      "bytes": 51597,
+      "sha256": "516c2683c9f3aa21f6cc40add8da5e60820b6ebf92d9d3545c89b0b4d481303e"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261009130000_art27_live_monitoring.sql",
+      "bytes": 20627,
+      "sha256": "033d44df9310457127bc1e8342ef93f26278661ea665c99183766a122dc8d0c6"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261009190657_art27_sync_telemetry_nullable_latest_sample.sql",
+      "bytes": 8730,
+      "sha256": "8386b1e794809ffdaa083e4629d241a17c25cc61370f6c20e1140da7a2a59cc1"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261009193033_art27_enable_monitoring_settings.sql",
+      "bytes": 4602,
+      "sha256": "437db26674b46646d6f641462f653549310bbd34e7e109b46bd16491e97e909c"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261014054119_rt01_device_wait_and_realtime.sql",
+      "bytes": 1214,
+      "sha256": "25580e7f76e5b21eb63a63f2cb9abc64150aa8879428e95ce21af04d7eb770c5"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261014081014_art95_server_alerts.sql",
+      "bytes": 22190,
+      "sha256": "69d3fdfafbb1501830dba38871b96860a433a670210c5baedea2734da665360d"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261014125042_art96_android_push.sql",
+      "bytes": 33755,
+      "sha256": "5e37e60bdc88589e28fcf10c79e170a22cae256080f8d3d7c73604a624bcc850"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261015060257_art97_inventory_profile_durability.sql",
+      "bytes": 44855,
+      "sha256": "813f7edae5301ff4ae271e5736fde3a5e6d5f86e592d364ed91ce6bdfc21f5a1"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261015113815_art97_stock_policy_manual_recovery.sql",
+      "bytes": 19876,
+      "sha256": "879ae858f7df0e1aa4b6ba7c6d09a57cfdf6813048cc6ef2c6b4671faa5ec174"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261016090000_art98_scheduled_both_continuation.sql",
+      "bytes": 36657,
+      "sha256": "8fe4be803e30039b19ef5f9109cf3a9b0346a23640f17be63bef40fd123ed44a"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261016100000_art98_continuation_replay.sql",
+      "bytes": 2924,
+      "sha256": "62556afc04331bc95e8b89d5038e0a7ea3290759069add861c87041bbf5f25d7"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261016120000_art100_feeding_alerts.sql",
+      "bytes": 6555,
+      "sha256": "a224f80bafd44e4c1ff94d2f3c3b844f288a72fba0477dce2e59f77ccc5b3c0b"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261016140000_art102_shared_device_metadata.sql",
+      "bytes": 10948,
+      "sha256": "f0721976a4ba8444cc2395c68358e74be2db0fc6e2349ea32bc153f405dd1f88"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261103120000_scheduled_missed_feeding_alerts.sql",
+      "bytes": 1916,
+      "sha256": "71fab669d2d35a5346991f463f122cfb18c9e795b07760784f95e9b5bb71d210"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114000100_backend_lock_order.sql",
+      "bytes": 8389,
+      "sha256": "d6845acd66dbc42084403a283b7d84cd4b70946eb2b28ae9ed29e738e58a07d4"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114000900_backend_push_uncertain_no_resend.sql",
+      "bytes": 3374,
+      "sha256": "1ea0c4ee2bac9adfe3dc360b2c2ed8054f157d6b4bcd813389373051e28647b8"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114001000_backend_metric_observations.sql",
+      "bytes": 33390,
+      "sha256": "fe7077108ec90a2894a60a9762e0b6ee2452c49b2298bcc6447a1c9adc43d389"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114001100_backend_history_time.sql",
+      "bytes": 14187,
+      "sha256": "b54c28a9fc4c303fc4c763b7563af270eb65a71fb974bdee215ae72d10b5ab47"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114001200_backend_query_indexes.sql",
+      "bytes": 4483,
+      "sha256": "4175d24588d41d6eea404ed2e94c27444f45e7d4aeb07a0507192a7b178b1f91"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114001300_backend_reporting_configuration.sql",
+      "bytes": 13924,
+      "sha256": "6e4dc4549d168722794882d43c12980889f762698f3cfc9cf91b959c1998bbf9"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114001400_backend_resource_updates.sql",
+      "bytes": 11301,
+      "sha256": "4aefcddf41735f69270f7c39f0c6d08099d4bee3d927824d619dc58fdcfdd4b8"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114001500_backend_device_sync.sql",
+      "bytes": 127412,
+      "sha256": "d0050c54512c8d4feeda21fe610a58f8244a422ee799da54f80caea8a42b7e89"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/20261114001600_backend_do_graph_query.sql",
+      "bytes": 4639,
+      "sha256": "4baec8fe2b512fb5b5bcf63dedceadf7cb84e5509334cbc0cb6b19cd954387cb"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/BACKEND_METRICS_RECOVERY.md",
+      "bytes": 7911,
+      "sha256": "79e5bd6c796725f51cc464c30e52cb3f900396dfc8830d66c1b71f0724827c29"
+    },
+    {
+      "path": "AquaFeedPro/supabase/migrations/BACKEND_RECOVERY.md",
+      "bytes": 22003,
+      "sha256": "0b2f46b00fa48f468c386f25aadc1fc7a349967932bf4fd66c465f105f5ca616"
+    },
+    {
+      "path": "AquaFeedPro/supabase/README.md",
+      "bytes": 3668,
+      "sha256": "55b89cd89c7860647c77918a41d9a775aea93201108ecbfa81d812a7062ae0cc"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/art31_simulator.py",
+      "bytes": 182078,
+      "sha256": "72c4e28b09099655c42246d54906755193cf180b56e7d896f3ed8c37d567a044"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/check-backend-baseline.mjs",
+      "bytes": 7584,
+      "sha256": "045afefaf6560ac1d99afbe8fb6386d700481a988c68756064ba4ad195a3eb78"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/check-backend-release.mjs",
+      "bytes": 14483,
+      "sha256": "85722f040fdfba3b7ef4d1a01d9fe118d8c0f9fef07f1b805c402f8b69f42776"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/check-d2-provisioning-recovery.mjs",
+      "bytes": 3175,
+      "sha256": "92bd0a50ee2c0d9913ea67f325004f77d83d761ba075d591726a97e0bc420270"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/check-shared-backend-metadata.mjs",
+      "bytes": 6421,
+      "sha256": "4031a89b19020db66df4fadba0f0ec9433ca6f3955289407a49e66b45568c762"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/check-v3-simulator-run.mjs",
+      "bytes": 11260,
+      "sha256": "30a5e5d28b3792ece9361c035744b0376274c81c22962069635b5a3364defc92"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/generate-backend-public-types.mjs",
+      "bytes": 22404,
+      "sha256": "1cad074f3956fb1b252b5bbbdd65073128827c2376b05b509cc2996215fe9cdc"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/provision-d2-devices.mjs",
+      "bytes": 12879,
+      "sha256": "2291d15498c6344b96edc1e12d7fe8b80977636a332b4bc586b5e434f71afdcc"
+    },
+    {
+      "path": "AquaFeedPro/supabase/scripts/run-demo.ps1",
+      "bytes": 2437,
+      "sha256": "c5383075b16864942d21dba15f3f9ee1fbc47092b571ca3402fc08472e0db7a8"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art102_shared_device_metadata.sql",
+      "bytes": 8518,
+      "sha256": "d6aa092995fbd701ed241e27c7a440d8e8a2bcd3b5f2c376e6ce4e858e847c00"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art27_live_monitoring.sql",
+      "bytes": 30341,
+      "sha256": "52211ab1d9684e418a9cd30f5c8c6627657049a0b0f2a29074d7132a68fa1333"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art27_monitoring_settings.sql",
+      "bytes": 11814,
+      "sha256": "ec45aabdc7e29dc31a8ee08669d2f66d64c7f5ce528733c8cdfa708741e8889d"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art31_manual_feed.sql",
+      "bytes": 66414,
+      "sha256": "92f95d6ae827cdec1fbbdb105e5700289674b0fb4f4ca2701f25ac91b5fa02ee"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art33_schedules.sql",
+      "bytes": 53789,
+      "sha256": "73a6794bcd0dad00b06fc2b0eca62446dd2210bf7e100c1ca0d4fcf61e11eec9"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art38_device_access.sql",
+      "bytes": 18428,
+      "sha256": "6a42c1fc9a034e19d0abd3a7589e1c4772da596567cd3735126de4fe9c2c47e5"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art7_two_installation_access.sql",
+      "bytes": 22239,
+      "sha256": "1ec936a9d7c6e288935adfc8ffaf07c8c1928dde21bf6a2c689154337cbb5eb6"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art95_api_route_check.mjs",
+      "bytes": 18872,
+      "sha256": "b8149bee66548fb2e6146ad8ce54493e5a1a828c351a748b2fdef54d1d5272ae"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art95_server_alerts.sql",
+      "bytes": 51506,
+      "sha256": "00385484ff320311cf4e2ee246b4d8825c9dfd6b87b0dcbe9199b616989aaf17"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art96_push_delivery.sql",
+      "bytes": 37942,
+      "sha256": "62146b7bf8bf89e890941f9c31d983e800c7c3aebddca5083ebc6fec829a3110"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/art96_push_sender_check.mjs",
+      "bytes": 17060,
+      "sha256": "583f065712ceffe1149d2652f2ec086d8d39104809f3230710881a74860caf2e"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend-shared-metadata.sql",
+      "bytes": 6452,
+      "sha256": "9448ef842cbc581f59ea5d54e005af78f2a2b80a1ece20ed8311cba2ada537ca"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend-test-bootstrap.sql",
+      "bytes": 5361,
+      "sha256": "3269d74a8f89bc16d8fc95050bee4f48fb206f40cdab2d233aa25ea27671d51f"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend-test-fixtures.sql",
+      "bytes": 1598,
+      "sha256": "48f400ffe7d7fd765f61b93758e3e07b5a6569217ee3d2ca8a949131ed4a3401"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend-test-migration-fixtures-cleanup.sql",
+      "bytes": 8470,
+      "sha256": "6d3aa822928c16962b62dadab335eb8de5e55d02d0c66551d988fb673f0dd1ee"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_device_sync.sql",
+      "bytes": 90064,
+      "sha256": "f2bf87feadc6a8affa5e1585b8ee370403965fa014d086cacb759be001912d27"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_device_sync_concurrency.mjs",
+      "bytes": 11135,
+      "sha256": "9c8bd46f62938c03b76bd84b2fd42b16eb5fc720208bda1b51435db28e4f2cc8"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_five_feeder_load.mjs",
+      "bytes": 22569,
+      "sha256": "809a3512c5a97adc2eb3fe9026aab15b6479130279f5761fdc4d92b804a86da1"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_five_feeder_load.test.mjs",
+      "bytes": 1293,
+      "sha256": "65a42c364df3e0602e5fc0339826a95a4d8a89ca2985bd8a842244c27960f359"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_history_artifact.test.mjs",
+      "bytes": 6483,
+      "sha256": "76874c3058214ae10fec04269bd1c3b0695f803c8bd3780df8b564fa72c10014"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_history_route_check.mjs",
+      "bytes": 5547,
+      "sha256": "d27bc47356d37d74fe294a088234d6ecbe8c7c411b3a8814063b1a51772d6e6b"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/BACKEND_HISTORY_TESTING.md",
+      "bytes": 6953,
+      "sha256": "2b21561b1def394d9f743e3f14686e8f724cc0bd792fc91de4af398e174a8cfc"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_history_time.sql",
+      "bytes": 12031,
+      "sha256": "1d24e59bc6486b59539898265e147f2346e9beb371c17e767b333c949063eb4f"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_lock_order.mjs",
+      "bytes": 27788,
+      "sha256": "2eee6dbe8e496c59dcb4651be6b577a6fa5fdd9f67fd6321a0ff0f3e4e7ab96e"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_lock_order.test.mjs",
+      "bytes": 7242,
+      "sha256": "73101d30b7656e0f02f77f158512caf007b1e7fdde44324634abdca09db60652"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_metric_acl_regression.mjs",
+      "bytes": 11241,
+      "sha256": "d013b922318380cf889b5d9302bb2394085cd16e2c4bbb31cc422ba00fea69dd"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_metric_acl_regression.test.mjs",
+      "bytes": 5046,
+      "sha256": "cc7dafb2515d89d36465be8524038a5a8604bb127c901057288745331bdb0a80"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_metric_observations.sql",
+      "bytes": 22706,
+      "sha256": "17213634c1aa3f5be399e78ad5e4155ccad9e3b22efcc6ba266201a576dce4fd"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_metric_regression.mjs",
+      "bytes": 3011,
+      "sha256": "cff23a0847f4c3d4ec4498684f97e0ca5be40d6d391904766d4640eecf8d4d2d"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_metric_regression.test.mjs",
+      "bytes": 2582,
+      "sha256": "36d41b5b5a860cca1e3258cea4ec33f676510692d13040a88e7c7f7b4b57725b"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_metric_route_check.mjs",
+      "bytes": 14287,
+      "sha256": "2d4a05781112bb5b116b9cfec49b1b62d0719d27e3a708b3e9a66dd3fb41e160"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_metric_simulator_check.py",
+      "bytes": 5005,
+      "sha256": "4c1c490e93c4e3683eb4697a13c68a40881063518bfac430770ff9918a7d4dc4"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/BACKEND_METRICS_TESTING.md",
+      "bytes": 15347,
+      "sha256": "8c95f55719db189834b488a35a697c37debece8e8557177c2b2ed21995c38258"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_public_types.test.mjs",
+      "bytes": 23611,
+      "sha256": "efcae1200bcf4791aa766d8314703814dc4e0a9bd46276b7820ee41976ef79bc"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_push_regression.mjs",
+      "bytes": 10406,
+      "sha256": "0984b70b3faa0b613365143f0ee23eb48fd2416c6f0c8efa762a60e966a0b848"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_push_regression.test.mjs",
+      "bytes": 4371,
+      "sha256": "ac824ad7b7b03485338632d20054b79e902e6036b7afa33a18c586c5d173f2ff"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_query_access.sql",
+      "bytes": 14224,
+      "sha256": "971b8cd6f4e6ee23ab910bfb9225834e4d7b97d6e4769117262c68c268371fac"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_query_benchmark.mjs",
+      "bytes": 19731,
+      "sha256": "4766c1a3f5d25612ea7d0f484b21b1d082783c44c7116d96d888285520b7de56"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_query_benchmark.test.mjs",
+      "bytes": 23975,
+      "sha256": "66f77a98a89b7d4245f26f31075d7fdf1a45d70925a21683a4cd6b3c64eb85ed"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_query_plans.sql",
+      "bytes": 49056,
+      "sha256": "7d0dd2cb2c78759e9b348c6d90d556c8b1ce2eff41178ee637cccfa64d57bee6"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/BACKEND_QUERY_TESTING.md",
+      "bytes": 17415,
+      "sha256": "ce3febcdf58d2584d7b86f336046848f7bd55daf3301ae6eaa597c61c0939297"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_reporting_configuration.sql",
+      "bytes": 21075,
+      "sha256": "098d12e62525ec32975e7e29124567f189599e685163a3db19f336b5ff7b2f31"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_reporting_route_check.mjs",
+      "bytes": 10459,
+      "sha256": "1a9b0f7de0913bfc0670edfb28ba132296accaf8ff11ecd0a9977ce43b702850"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_reporting_simulator_check.py",
+      "bytes": 2562,
+      "sha256": "52fa121ac228c8f66e3e82323602b1bb208d9fffcee7698b39115197d4594c19"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/backend_resource_updates.sql",
+      "bytes": 20263,
+      "sha256": "7a1902cf8554cfa2bdda41c7d44c42c381ae1df2dc20c20941224c14dfb9d86e"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/BACKEND_TESTING.md",
+      "bytes": 46997,
+      "sha256": "01d6fa738d9ae254c150ba789a0e25d4a77dce246828a9929736ac95aaddda87"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/check-backend-baseline.test.mjs",
+      "bytes": 10852,
+      "sha256": "88b578c63c03246e439514ae4ac95fd016493c1f2150101d33c34c156fe2884e"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/check-backend-release.test.mjs",
+      "bytes": 10935,
+      "sha256": "719efa95da7794c7417627c33f6113ca36c7a65a9dec144408512f038c7cfaa6"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/check-shared-backend-metadata.test.mjs",
+      "bytes": 7196,
+      "sha256": "adbd495b140e532d974782d03b8605e1a66e52526b260ea7e472e22bafae232b"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/fixtures/upstream-typegen-0.4.0-public-snippet.txt",
+      "bytes": 935,
+      "sha256": "c24cfc4b11dc070c1c9b2d980124e00c7f7f92cce80f5d18b420fda73215f771"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/fixtures/upstream-typegen-provenance.md",
+      "bytes": 2413,
+      "sha256": "49cbc4fbefe15e936ad44c6fa2d0f2492c535c6094af9322af1deb1fea696e85"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/OWNER_REFINEMENT_SQL.md",
+      "bytes": 2108,
+      "sha256": "d4dc2742ba381e92f5d506251eba7a411cc768e87c3c6425d1424e09689178e6"
+    },
+    {
+      "path": "AquaFeedPro/supabase/tests/rt01_device_wait_and_realtime.sql",
+      "bytes": 5003,
+      "sha256": "aff64722e7adb802ec0188fd3f9d951a17a8fdcf867ef96d4680b2e76ef56576"
+    },
+    {
+      "path": "fishFeeder/src/calibrateLoadcell.py",
+      "bytes": 924,
+      "sha256": "c7cd04388114ba851ad8a2c45799f2bf90b1213981cf824e84d195f1281b0971"
+    },
+    {
+      "path": "fishFeeder/src/loadcell.py",
+      "bytes": 2769,
+      "sha256": "7484f3982286afe9326105d4feab21de16ec331c0db30de662f07d4af65061c7"
+    },
+    {
+      "path": "fishFeeder/src/main.py",
+      "bytes": 771,
+      "sha256": "da5eb9a5ab57d02be4e8430c22576334a78d5724a45a05d317f09f467c5aa35d"
+    },
+    {
+      "path": "fishFeeder/src/motor.py",
+      "bytes": 2243,
+      "sha256": "255a092348edc9b68bc10ee6c910fb96f9292acd910dd00d2b129330c35036a4"
+    },
+    {
+      "path": "fishFeeder/src/servo.py",
+      "bytes": 2719,
+      "sha256": "6cb369073976d485bec6526e3f9de5d43b03daf215976ba6562e16a15a732d43"
+    },
+    {
+      "path": "fishFeeder/src/test/hardwaretest.py",
+      "bytes": 2880,
+      "sha256": "f20ccc0363ebfc1aae4ba9671116a576a592e75c0688725b7eb13de205eeb34b"
+    },
+    {
+      "path": "hardware-wiring/AquaFeedPro-wiring-draft.md",
+      "bytes": 13989,
+      "sha256": "dad4f428ab210211cb6d1d607651d99641935b1c9a4922c50223e57426faf239"
+    },
+    {
+      "path": "hardware-wiring/kicad/AquaFeedPro-Wiring-preview.png",
+      "bytes": 146997,
+      "sha256": "29e318291a5dc206fcd1368d2a9150218b8a314c4a97ec44d19f850f25ed885c"
+    },
+    {
+      "path": "hardware-wiring/kicad/AquaFeedPro-Wiring.pdf",
+      "bytes": 139138,
+      "sha256": "e9b52ce552ed8ba535aae3c350e834a4b2b825206477d2a3e954f77243df750b"
+    },
+    {
+      "path": "hardware-wiring/kicad/AquaFeedPro-Wiring.xml",
+      "bytes": 15338,
+      "sha256": "dba5f0bd1890e5478ceb22d575fd56b4b1b38580e95ed022fbfc091a7309a7ce"
+    },
+    {
+      "path": "README-FIRST.md",
+      "bytes": 2272,
+      "sha256": "e8799f36a61d4835ba81fba546204407cefbc9e8298a7d693585c13bb7d6027e"
+    },
+    {
+      "path": "simulator-2222/README.md",
+      "bytes": 3065,
+      "sha256": "d139b4943180a7c4b886cb8eee687aaf7bb4b0494de23bd4b989a9794ecbc81d"
+    },
+    {
+      "path": "simulator-2222/run-demo.ps1",
+      "bytes": 1003,
+      "sha256": "b4f217dc97a21d0275ac5a8eb2696b32e7e5ebf63dc5e3d2301b75add4f07d46"
+    }
+  ]
+}
