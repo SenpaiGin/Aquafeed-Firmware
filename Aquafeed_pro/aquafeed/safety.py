@@ -42,10 +42,44 @@ def validate_commissioning(config: dict) -> None:
     tolerance = config.get("load_cell_stability_tolerance_g")
     if not isinstance(tolerance, (int, float)) or isinstance(tolerance, bool) or not math.isfinite(tolerance) or tolerance <= 0:
         raise SafetyError("load-cell stability tolerance is not commissioned")
-    required = ("independent_cutoff_verified", "position_feedback_verified", "stop_behavior_verified")
+    required = ("independent_cutoff_verified", "stop_behavior_verified")
     missing = [key for key in required if profile.get(key) is not True]
     if missing:
         raise SafetyError("physical safety evidence is missing: " + ", ".join(missing))
+
+    dispersion = config.get("dispersion")
+    if not isinstance(dispersion, dict):
+        raise SafetyError("local dispersion settings are missing")
+    modes = dispersion.get("mode_by_nozzle")
+    if not isinstance(modes, dict) or any(modes.get(str(n)) not in ("direct_drop", "scatter") for n in (1, 2)):
+        raise SafetyError("configure a local direct_drop or scatter mode for both nozzles")
+    duties = dispersion.get("motor_pwm_duty_percent")
+    limits = dispersion.get("maximum_actuation_seconds")
+    for n in ("1", "2"):
+        duty = duties.get(n) if isinstance(duties, dict) else None
+        maximum = limits.get(n) if isinstance(limits, dict) else None
+        if isinstance(duty, bool) or not isinstance(duty, (int, float)) or not math.isfinite(duty) or not 0 < duty <= 100:
+            raise SafetyError(f"nozzle {n} motor PWM duty is not commissioned")
+        if isinstance(maximum, bool) or not isinstance(maximum, (int, float)) or not math.isfinite(maximum) or maximum <= 0:
+            raise SafetyError(f"nozzle {n} maximum actuation time is not commissioned")
+    if dispersion.get("blower_relay_active_level") not in ("HIGH", "LOW"):
+        raise SafetyError("blower relay active level is not commissioned")
+    if "scatter" in modes.values():
+        swing = dispersion.get("swing")
+        if not isinstance(swing, dict) or swing.get("timed_open_loop_verified") is not True:
+            raise SafetyError("scatter mode needs an owner-verified timed open-loop swing profile")
+        for key in ("pwm_duty_percent", "maximum_travel_seconds"):
+            value = swing.get(key)
+            maximum = 100 if key == "pwm_duty_percent" else None
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0 or (maximum and value > maximum):
+                raise SafetyError(f"scatter swing {key} is not commissioned")
+    for key in ("settle_tolerance_g", "maximum_settling_seconds"):
+        value = dispersion.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+            raise SafetyError(f"dispersion {key} is not commissioned")
+    window = dispersion.get("settle_window_samples")
+    if type(window) is not int or window < 3:
+        raise SafetyError("dispersion settle_window_samples must be at least 3")
 
 
 def actuator_permission(config: dict) -> bool:

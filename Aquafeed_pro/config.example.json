@@ -27,6 +27,29 @@
     "hx711_sck": 6
   },
   "physical_profile": null,
+  "dispersion": {
+    "mode_by_nozzle": {
+      "1": null,
+      "2": null
+    },
+    "motor_pwm_duty_percent": {
+      "1": null,
+      "2": null
+    },
+    "maximum_actuation_seconds": {
+      "1": null,
+      "2": null
+    },
+    "blower_relay_active_level": null,
+    "settle_tolerance_g": null,
+    "settle_window_samples": null,
+    "maximum_settling_seconds": null,
+    "swing": {
+      "pwm_duty_percent": null,
+      "maximum_travel_seconds": null,
+      "timed_open_loop_verified": false
+    }
+  },
   "calibration_file": "/var/lib/aquafeed/loadcell-calibration.json",
   "bluetooth_sensor": {
     "enabled": false,

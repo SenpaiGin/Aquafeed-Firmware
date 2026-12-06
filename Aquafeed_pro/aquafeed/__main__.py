@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from .client import DeviceClient
+from .feeding import process_manual_command
 from .hardware import Actuators, Sensors
 from .journal import Journal
 from .safety import SafetyError, validate_commissioning
@@ -65,7 +66,7 @@ async def run() -> int:
 
     try:
         validate_commissioning(config)
-        print("AquaFeedPro: feeding authorization profile is present; command execution remains unsupported by this build")
+        print("AquaFeedPro: commissioned local feed profile loaded; command-specific checks still apply")
     except SafetyError as exc:
         print(f"AquaFeedPro: feeding disabled: {exc}")
     if sensors.load_cell_error:
@@ -112,7 +113,13 @@ async def run() -> int:
                     apply_acknowledgements(journal, response, body)
                     journal.complete_sync(body["request_id"])
                     if response.get("command"):
-                        print("AquaFeedPro: server has a feed command pending; this build will not energize actuators", file=sys.stderr)
+                        if process_manual_command(
+                            response["command"], body["request_id"], config,
+                            journal, actuators, sensors,
+                        ):
+                            # Upload the newly journaled run events promptly. The
+                            # sequence ID journal prevents a replay from actuating twice.
+                            continue
                 except Exception as exc:
                     print(f"AquaFeedPro: sync deferred ({type(exc).__name__})", file=sys.stderr)
             try:

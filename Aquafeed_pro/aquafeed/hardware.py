@@ -27,6 +27,10 @@ class HardwareUnavailable(RuntimeError):
     pass
 
 
+class FeedStartExpired(HardwareUnavailable):
+    """The start window elapsed before actuator outputs were enabled."""
+
+
 def decode_ble9100(frame: bytes) -> float:
     """Decode only DO mg/L from the app's documented 24-byte BLE frame."""
     if len(frame) != 24:
@@ -72,7 +76,7 @@ class LoadCell:
             from hx711 import HX711
         except ImportError as exc:
             raise HardwareUnavailable("Install the commissioned HX711 library for this Pi") from exc
-        self.hx = HX711(dout_pin=pins["hx711_dout"], pd_sck_pin=pins["hx711_sck"], channel="A", gain=128)
+        self.hx = HX711(dout_pin=self.pins["hx711_dout"], pd_sck_pin=self.pins["hx711_sck"], channel="A", gain=128)
         self.hx.reset()
 
     def read(self, samples: int = 7) -> Reading:
@@ -116,7 +120,8 @@ class DissolvedOxygen:
         except ImportError:
             return Reading(None, "unavailable")
 
-        characteristic = self.settings.get("characteristic_uuid", "0000ff02-0000-1000-8000-00805f9b34fb")
+        service_uuid = self.settings.get("service_uuid", "0000ff01-0000-1000-8000-00805f9b34fb")
+        characteristic_uuid = self.settings.get("characteristic_uuid", "0000ff02-0000-1000-8000-00805f9b34fb")
         wanted_name = self.settings.get("name")
         wanted_address = self.settings.get("address")
         timeout = min(max(float(self.settings.get("scan_seconds", 5)), 1), 15)
@@ -136,6 +141,10 @@ class DissolvedOxygen:
 
             samples: list[float] = []
             async with BleakClient(device, timeout=10) as client:
+                service = client.services.get_service(service_uuid)
+                characteristic = service.get_characteristic(characteristic_uuid) if service else None
+                if characteristic is None:
+                    return Reading(None, "error")
                 try:
                     raw = await client.read_gatt_char(characteristic)
                     samples.append(decode_ble9100(bytes(raw)))
@@ -201,6 +210,9 @@ class Actuators:
         self.config = config
         self.enabled = False
         self.parts = []
+        self.nozzles = {}
+        self.swing = None
+        self.blower = None
         if config.get("gpio_enabled") is True:
             from .safety import actuator_permission
             if not actuator_permission(config):
@@ -218,11 +230,20 @@ class Actuators:
         pins = self.config["pins_bcm"]
         from .motors import BlowerRelay, DispensingMotor, SwingMotor
         try:
-            self.parts = [DispensingMotor(1, pins), DispensingMotor(2, pins),
-                          SwingMotor(pins), BlowerRelay(pins["blower_relay"], self.config["physical_profile"]["blower_relay_active_level"])]
+            self.nozzles[1] = DispensingMotor(1, pins)
+            self.parts.append(self.nozzles[1])
+            self.nozzles[2] = DispensingMotor(2, pins)
+            self.parts.append(self.nozzles[2])
+            self.swing = SwingMotor(pins)
+            self.parts.append(self.swing)
+            self.blower = BlowerRelay(
+                pins["blower_relay"],
+                self.config["dispersion"]["blower_relay_active_level"],
+            )
+            self.parts.append(self.blower)
             self.all_off()
         except Exception:
-            self.all_off()
+            self.close()
             raise
 
     def all_off(self) -> None:
@@ -232,8 +253,162 @@ class Actuators:
             except Exception:
                 pass
 
-    def execute(self, targets: list[dict]) -> None:
-        raise HardwareUnavailable("feed command execution needs a commissioned dose/settling profile and verified independent stop")
+    @staticmethod
+    def _positive(settings: dict, key: str, maximum: float | None = None) -> float:
+        value = settings.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+            raise HardwareUnavailable(f"dispersion setting {key} is missing or invalid")
+        if maximum is not None and value > maximum:
+            raise HardwareUnavailable(f"dispersion setting {key} exceeds its approved limit")
+        return float(value)
+
+    def _settled_weight(self, load_cell: LoadCell, settings: dict) -> float:
+        tolerance = self._positive(settings, "settle_tolerance_g")
+        window = settings.get("settle_window_samples")
+        timeout = self._positive(settings, "maximum_settling_seconds")
+        if type(window) is not int or window < 3:
+            raise HardwareUnavailable("settle_window_samples must be an integer of at least 3")
+        deadline = time.monotonic() + timeout
+        readings: list[float] = []
+        while time.monotonic() < deadline:
+            reading = load_cell.read()
+            if reading.quality != "valid" or reading.value is None:
+                readings.clear()
+            else:
+                readings.append(float(reading.value))
+                readings = readings[-window:]
+                if len(readings) == window and max(readings) - min(readings) <= tolerance:
+                    return sum(readings) / len(readings)
+            time.sleep(0.2)
+        raise HardwareUnavailable("load cell did not reach a valid stable reading")
+
+    def _dispense_one(self, nozzle: int, amount_g: float, load_cell: LoadCell,
+                      settings: dict, not_after_monotonic: float | None = None,
+                      on_start=None) -> float:
+        mode_map = settings.get("mode_by_nozzle")
+        modes = mode_map if isinstance(mode_map, dict) else {}
+        mode = modes.get(str(nozzle))
+        if mode not in ("direct_drop", "scatter"):
+            raise HardwareUnavailable(f"dispersion.mode_by_nozzle.{nozzle} must be direct_drop or scatter")
+        duties = settings.get("motor_pwm_duty_percent")
+        duties = duties if isinstance(duties, dict) else {}
+        duty = self._positive({"duty": duties.get(str(nozzle))}, "duty", 100)
+        limits = settings.get("maximum_actuation_seconds")
+        limits = limits if isinstance(limits, dict) else {}
+        max_seconds = self._positive({"limit": limits.get(str(nozzle))}, "limit")
+        capabilities = (self.config.get("physical_profile") or {}).get("nozzles", {})
+        approved_ms = capabilities.get(str(nozzle), {}).get("max_actuation_ms") if isinstance(capabilities, dict) else None
+        if type(approved_ms) is not int or approved_ms <= 0:
+            raise HardwareUnavailable(f"nozzle {nozzle} has no approved actuation-time bound")
+        max_seconds = min(max_seconds, approved_ms / 1000.0)
+        swing_duty = swing_interval = None
+        if mode == "scatter":
+            swing_duty = self._positive(settings.get("swing", {}), "pwm_duty_percent", 100)
+            swing_interval = self._positive(settings.get("swing", {}), "maximum_travel_seconds")
+
+        before = self._settled_weight(load_cell, settings)
+        if not_after_monotonic is not None and time.monotonic() >= not_after_monotonic:
+            raise FeedStartExpired("feed start deadline expired while waiting for a stable baseline")
+        if before < amount_g:
+            raise HardwareUnavailable("current hopper stock is below the requested dose")
+
+        if on_start is not None:
+            on_start()
+        motor = self.nozzles[nozzle]
+        started = time.monotonic()
+        leg_started = started
+        direction = "forward"
+        try:
+            if mode == "scatter":
+                self.blower.start()
+                self.swing.drive(direction, swing_duty)
+            motor.start(duty)
+            while True:
+                reading = load_cell.read()
+                if reading.quality != "valid" or reading.value is None:
+                    raise HardwareUnavailable("load-cell reading became invalid during dispensing")
+                if before - float(reading.value) >= amount_g:
+                    break
+                now = time.monotonic()
+                if now - started >= max_seconds:
+                    raise HardwareUnavailable("maximum actuation time reached before requested mass was dispensed")
+                if mode == "scatter" and now - leg_started >= swing_interval:
+                    self.swing.stop()
+                    time.sleep(0.15)
+                    direction = "reverse" if direction == "forward" else "forward"
+                    leg_started = time.monotonic()
+                    self.swing.drive(direction, swing_duty)
+                time.sleep(0.1)
+        finally:
+            # The wiring gives the dispensing drivers no active brake; stop all outputs
+            # and leave the independent cutoff in control of any stalled hardware.
+            try:
+                motor.stop()
+            finally:
+                try:
+                    self.swing.stop()
+                finally:
+                    self.blower.stop()
+
+        after = self._settled_weight(load_cell, settings)
+        measured = before - after
+        if not math.isfinite(measured) or measured < 0:
+            raise HardwareUnavailable("settled load-cell change is invalid")
+        return measured
+
+    def execute(self, targets: list[dict], load_cell: LoadCell,
+                not_after_monotonic: float | None = None, on_start=None) -> list[dict]:
+        """Run gram targets sequentially, choosing each nozzle's locally approved mode."""
+        if not self.enabled:
+            raise HardwareUnavailable("actuator GPIO is disabled by commissioning settings")
+        if load_cell is None or load_cell.calibration is None or load_cell.stability_tolerance_g is None:
+            raise HardwareUnavailable("a calibrated, stable load cell is required for feeding")
+        if not isinstance(targets, list) or not 1 <= len(targets) <= 2:
+            raise HardwareUnavailable("feed command must contain one or two nozzle targets")
+        nozzles = [target.get("nozzle_number") for target in targets if isinstance(target, dict)]
+        if len(nozzles) != len(targets) or any(type(n) is not int or n not in (1, 2) for n in nozzles):
+            raise HardwareUnavailable("feed command contains an invalid nozzle target")
+        if nozzles not in ([1], [2], [1, 2]):
+            raise HardwareUnavailable("two-nozzle commands must run nozzle 1 before nozzle 2")
+
+        settings = self.config.get("dispersion")
+        if not isinstance(settings, dict):
+            raise HardwareUnavailable("dispersion settings are not configured")
+        # Validate every step before any actuator is energized.
+        normalized: list[tuple[int, float]] = []
+        modes = settings.get("mode_by_nozzle")
+        duties = settings.get("motor_pwm_duty_percent")
+        max_times = settings.get("maximum_actuation_seconds")
+        for target in targets:
+            dose = target.get("dose")
+            if not isinstance(dose, dict) or dose.get("mode") != "grams":
+                raise HardwareUnavailable("only calibrated gram doses are supported by this firmware")
+            amount = dose.get("amount_g")
+            if isinstance(amount, bool) or not isinstance(amount, (int, float)) or not math.isfinite(amount) or amount <= 0:
+                raise HardwareUnavailable("requested gram dose must be finite and positive")
+            nozzle = target["nozzle_number"]
+            if not isinstance(modes, dict) or modes.get(str(nozzle)) not in ("direct_drop", "scatter"):
+                raise HardwareUnavailable(f"dispersion mode is not configured for nozzle {nozzle}")
+            if not isinstance(duties, dict):
+                raise HardwareUnavailable("motor PWM settings are missing")
+            self._positive({"value": duties.get(str(nozzle))}, "value", 100)
+            if not isinstance(max_times, dict):
+                raise HardwareUnavailable("maximum actuation settings are missing")
+            self._positive({"value": max_times.get(str(nozzle))}, "value")
+            normalized.append((nozzle, float(amount)))
+        if any(modes.get(str(nozzle)) == "scatter" for nozzle, _amount in normalized):
+            self._positive(settings.get("swing", {}), "pwm_duty_percent", 100)
+            self._positive(settings.get("swing", {}), "maximum_travel_seconds")
+            if settings.get("blower_relay_active_level") not in ("HIGH", "LOW"):
+                raise HardwareUnavailable("blower relay polarity must be configured as HIGH or LOW")
+
+        results = []
+        for nozzle, amount in normalized:
+            measured = self._dispense_one(nozzle, amount, load_cell, settings,
+                                          not_after_monotonic, on_start)
+            results.append({"nozzle_number": nozzle, "measured_dispensed_g": measured,
+                            "measurement_quality": "valid"})
+        return results
 
     def close(self) -> None:
         self.all_off()

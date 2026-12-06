@@ -45,28 +45,140 @@ class Journal:
         self.recover_uncertain()
 
     def recover_uncertain(self) -> None:
-        # Never resume work after restart. Anything that crossed durable start intent
-        # is physically ambiguous and stays locked for maintenance.
-        self.db.execute("UPDATE operations SET state='unknown' WHERE state IN ('accepted','running') AND start_intent=1")
-        self.db.execute("UPDATE operations SET state='not_started' WHERE state='accepted' AND start_intent=0")
+        # Never resume work after restart. A durable running event is conservatively
+        # unknown; accepted steps without a running event are known not to have
+        # energized outputs because the event is committed before GPIO starts.
+        rows = self.db.execute(
+            "SELECT sequence_id,identity,state,start_intent FROM operations "
+            "WHERE state IN ('accepted','running')"
+        ).fetchall()
+        for operation in rows:
+            sequence_id = operation["sequence_id"]
+            identity = json.loads(operation["identity"])
+            targets = identity.get("targets", [])
+            existing = self.db.execute(
+                "SELECT body FROM events WHERE sequence_id=? ORDER BY event_sequence",
+                (sequence_id,),
+            ).fetchall()
+            by_step = {}
+            for row in existing:
+                event = json.loads(row["body"])
+                by_step[event["step_index"]] = event
+
+            new_events = []
+            has_unknown = False
+            all_complete = len(targets) > 0
+            next_event_sequence = self.next_event_sequence(sequence_id)
+            for step_index, target in enumerate(targets, start=1):
+                previous = by_step.get(step_index)
+                previous_status = previous.get("event_type") if previous else None
+                if previous_status == "completed":
+                    continue
+                all_complete = False
+                if previous_status in ("failed", "rejected", "expired", "unknown", "not_started", "skipped"):
+                    has_unknown |= previous_status == "unknown"
+                    continue
+                was_running = previous_status == "running"
+                event_type = "unknown" if was_running else "not_started"
+                reason = "REBOOT_DURING_FEED" if was_running else "REBOOT_BEFORE_START"
+                if was_running:
+                    has_unknown = True
+                event = {
+                    "sequence_id": sequence_id,
+                    "event_sequence": next_event_sequence,
+                    "event_type": event_type,
+                    "outcome_status": event_type,
+                    "source": "manual",
+                    "device_at": None,
+                    "time_quality": "invalid",
+                    "command_id": identity["command_id"],
+                    "schedule_id": None,
+                    "configuration_revision": None,
+                    "occurrence_local_date": None,
+                    "requested_dose": target["dose"],
+                    "estimated_dispensed_g": None,
+                    "measured_dispensed_g": None,
+                    "measurement_quality": "unavailable",
+                    "reason_code": reason,
+                    "maintenance_resolution": None,
+                    "lockout_cleared": False,
+                    "nozzle_number": target["nozzle_number"],
+                    "step_index": step_index,
+                }
+                new_events.append(event)
+                next_event_sequence += 1
+
+            for event in new_events:
+                self.append_event(sequence_id, event["event_sequence"], event)
+            terminal_state = "completed" if all_complete else "unknown" if has_unknown else "failed"
+            self.db.execute(
+                "UPDATE operations SET state=? WHERE sequence_id=?",
+                (terminal_state, sequence_id),
+            )
 
     def reserve(self, sequence_id: str, identity: dict) -> bool:
+        encoded = json.dumps(identity, sort_keys=True, allow_nan=False)
+        self.db.execute("BEGIN IMMEDIATE")
         try:
-            self.db.execute("INSERT INTO operations(sequence_id,identity,state) VALUES(?,?,'accepted')",
-                            (sequence_id, json.dumps(identity, sort_keys=True, allow_nan=False)))
-            return True
-        except sqlite3.IntegrityError:
             row = self.db.execute("SELECT identity FROM operations WHERE sequence_id=?", (sequence_id,)).fetchone()
-            if row and row[0] != json.dumps(identity, sort_keys=True, allow_nan=False):
-                raise ValueError("sequence identity reused with different content")
-            return False
+            if row:
+                if row[0] != encoded:
+                    raise ValueError("sequence identity reused with different content")
+                self.db.execute("COMMIT")
+                return False
+            for prior in self.db.execute("SELECT sequence_id,identity FROM operations"):
+                prior_identity = json.loads(prior["identity"])
+                same_command = identity.get("command_id") is not None and (
+                    prior_identity.get("command_id") == identity.get("command_id")
+                )
+                same_key = identity.get("idempotency_key") is not None and (
+                    prior_identity.get("idempotency_key") == identity.get("idempotency_key")
+                )
+                if same_command or same_key:
+                    raise ValueError("command or idempotency identity was already used by another sequence")
+            active = self.db.execute(
+                "SELECT sequence_id FROM operations WHERE state IN ('accepted','running','unknown') LIMIT 1"
+            ).fetchone()
+            if active:
+                raise RuntimeError("another feed sequence is active or requires maintenance")
+            self.db.execute("INSERT INTO operations(sequence_id,identity,state) VALUES(?,?,'accepted')",
+                            (sequence_id, encoded))
+            self.db.execute("COMMIT")
+            return True
+        except Exception:
+            self.db.execute("ROLLBACK")
+            raise
+
+    def operation_state(self, sequence_id: str) -> str | None:
+        row = self.db.execute("SELECT state FROM operations WHERE sequence_id=?", (sequence_id,)).fetchone()
+        return str(row[0]) if row else None
+
+    def finish_operation(self, sequence_id: str, state: str) -> None:
+        if state not in ("completed", "failed", "unknown", "rejected", "expired"):
+            raise ValueError("invalid terminal operation state")
+        self.db.execute("UPDATE operations SET state=? WHERE sequence_id=?", (state, sequence_id))
+
+    def next_event_sequence(self, sequence_id: str) -> int:
+        row = self.db.execute(
+            "SELECT COALESCE(MAX(event_sequence),0)+1 FROM events WHERE sequence_id=?",
+            (sequence_id,),
+        ).fetchone()
+        return int(row[0])
+
+    def last_completed_event(self, nozzle_number: int) -> dict | None:
+        rows = self.db.execute("SELECT body FROM events ORDER BY rowid DESC")
+        for row in rows:
+            event = json.loads(row[0])
+            if event.get("nozzle_number") == nozzle_number and event.get("event_type") == "completed":
+                return event
+        return None
 
     def mark_start_intent(self, sequence_id: str) -> None:
         self.db.execute("BEGIN IMMEDIATE")
         try:
             row = self.db.execute("SELECT state FROM operations WHERE sequence_id=?", (sequence_id,)).fetchone()
-            active = self.db.execute("SELECT 1 FROM operations WHERE state IN ('accepted','running','unknown') LIMIT 1").fetchone()
-            if not row or row[0] != "accepted" or active is None:
+            active = self.db.execute("SELECT sequence_id FROM operations WHERE state IN ('accepted','running','unknown') LIMIT 1").fetchone()
+            if not row or row[0] != "accepted" or not active or active[0] != sequence_id:
                 raise RuntimeError("operation is not reserved")
             self.db.execute("UPDATE operations SET state='running',start_intent=1 WHERE sequence_id=?", (sequence_id,))
             self.db.execute("COMMIT")

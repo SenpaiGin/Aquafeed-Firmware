@@ -9,9 +9,19 @@ class DispensingMotor:
         import RPi.GPIO as GPIO
         self.GPIO = GPIO
         self.pin = int(pins[f"nozzle_{nozzle}"])
-        GPIO.setup(self.pin, GPIO.OUT, initial=GPIO.LOW)
-        self.pwm = GPIO.PWM(self.pin, 1000)
-        self.pwm.start(0)
+        self.pwm = None
+        try:
+            GPIO.setup(self.pin, GPIO.OUT, initial=GPIO.LOW)
+            self.pwm = GPIO.PWM(self.pin, 1000)
+            self.pwm.start(0)
+        except Exception:
+            if self.pwm is not None:
+                try:
+                    self.pwm.stop()
+                except Exception:
+                    pass
+            GPIO.cleanup([self.pin])
+            raise
 
     def start(self, duty: float) -> None:
         self.pwm.ChangeDutyCycle(float(duty))
@@ -21,9 +31,13 @@ class DispensingMotor:
         self.GPIO.output(self.pin, self.GPIO.LOW)
 
     def close(self) -> None:
-        self.stop()
-        self.pwm.stop()
-        self.GPIO.cleanup([self.pin])
+        try:
+            self.stop()
+        finally:
+            try:
+                self.pwm.stop()
+            finally:
+                self.GPIO.cleanup([self.pin])
 
 
 class SwingMotor:
@@ -31,11 +45,22 @@ class SwingMotor:
         import RPi.GPIO as GPIO
         self.GPIO = GPIO
         self.a_pin, self.b_pin = int(pins["swing_in1"]), int(pins["swing_in2"])
-        GPIO.setup(self.a_pin, GPIO.OUT, initial=GPIO.LOW)
-        GPIO.setup(self.b_pin, GPIO.OUT, initial=GPIO.LOW)
-        self.a, self.b = GPIO.PWM(self.a_pin, 1000), GPIO.PWM(self.b_pin, 1000)
-        self.a.start(0)
-        self.b.start(0)
+        self.a = self.b = None
+        try:
+            GPIO.setup(self.a_pin, GPIO.OUT, initial=GPIO.LOW)
+            GPIO.setup(self.b_pin, GPIO.OUT, initial=GPIO.LOW)
+            self.a, self.b = GPIO.PWM(self.a_pin, 1000), GPIO.PWM(self.b_pin, 1000)
+            self.a.start(0)
+            self.b.start(0)
+        except Exception:
+            for pwm in (self.a, self.b):
+                if pwm is not None:
+                    try:
+                        pwm.stop()
+                    except Exception:
+                        pass
+            GPIO.cleanup([self.a_pin, self.b_pin])
+            raise
 
     def drive(self, direction: str, duty: float) -> None:
         if direction not in ("forward", "reverse"):
@@ -50,10 +75,16 @@ class SwingMotor:
         self.GPIO.output(self.b_pin, self.GPIO.LOW)
 
     def close(self) -> None:
-        self.stop()
-        self.a.stop()
-        self.b.stop()
-        self.GPIO.cleanup([self.a_pin, self.b_pin])
+        try:
+            self.stop()
+        finally:
+            try:
+                self.a.stop()
+            finally:
+                try:
+                    self.b.stop()
+                finally:
+                    self.GPIO.cleanup([self.a_pin, self.b_pin])
 
 
 class BlowerRelay:
@@ -64,7 +95,11 @@ class BlowerRelay:
         self.GPIO, self.pin = GPIO, int(pin)
         self.active = GPIO.HIGH if active_level == "HIGH" else GPIO.LOW
         self.inactive = GPIO.LOW if self.active == GPIO.HIGH else GPIO.HIGH
-        GPIO.setup(self.pin, GPIO.OUT, initial=self.inactive)
+        try:
+            GPIO.setup(self.pin, GPIO.OUT, initial=self.inactive)
+        except Exception:
+            GPIO.cleanup([self.pin])
+            raise
 
     def start(self) -> None:
         self.GPIO.output(self.pin, self.active)
@@ -72,4 +107,8 @@ class BlowerRelay:
     def stop(self) -> None:
         self.GPIO.output(self.pin, self.inactive)
 
-    close = stop
+    def close(self) -> None:
+        try:
+            self.stop()
+        finally:
+            self.GPIO.cleanup([self.pin])
