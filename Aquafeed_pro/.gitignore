@@ -1,0 +1,6 @@
+# Per-device runtime settings and credentials; never commit these files.
+/config.local.json
+/supabase.env.local
+/device-credential.local
+/loadcell-calibration.local.json
+/runtime-data/

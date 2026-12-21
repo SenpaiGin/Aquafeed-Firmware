@@ -1,52 +1,74 @@
 # AquaFeedPro Raspberry Pi firmware
 
-This firmware integrates monitoring and manual feed-command execution for the current Revision B hardware. GPIO uses BCM numbering. It reads the shared hopper load cell (HX711 on GPIO5/6), reads dissolved oxygen from the YINMIK BLE-9100 (service FF01 / characteristic FF02), journals telemetry and feed events in SQLite, and exchanges them through the authenticated `/device-api/v2/sync` route. It never writes database tables directly.
+This is the prototype device agent for the Revision B feeder. It reads the shared hopper load cell, controls the two dispensing motors, swing motor and blower relay behind commissioning gates, journals evidence locally in SQLite, and communicates with Supabase through the authenticated `device-api` Edge Function. It never connects to PostgreSQL directly and never uses a Supabase service-role key.
 
-The attached thesis is system context. Where its proposal-era servo, ultrasonic sensor, and other components differ from the current hardware handoff, this firmware follows the latter: direct-drop motors on GPIO18/17, swing motor on GPIO22/23, blower relay input on GPIO24, and one shared HX711. The schematic pin map is a reference and must match the installed wiring.
+## Supabase connection
 
-## What is included
+The December 5 handoff pins the development project to `giilhohmrytpgyeyysir` (`Thesis Project`). Supabase CLI inspection on December 6 confirmed that the project is active and that `device-api` v9, `app-api` v12 and `push-sender` v3 are active. The `device-api` handler authenticates the feeder's machine credential; `verify_jwt=false` at the gateway does not make the handler unauthenticated.
 
-- `aquafeed/hardware.py`: BLE-9100 DO frame decoder and BLE reader, calibrated HX711 adapter, hardware boundaries.
-- `aquafeed/motors.py`: lazy BCM GPIO motor and relay outputs using the pins above.
-- `aquafeed/feeding.py`: validates, journals and deduplicates authenticated manual feed commands before calling the hardware driver.
-- `aquafeed/journal.py`: durable local sample/event journal and identity counters.
-- `aquafeed/telemetry.py` and `client.py`: protocol 2.7.0 request construction, authenticated sync, and exact-identity acknowledgement checks.
-- `dry_run_firmware/`: terminal-driven dispersion test runner. It accepts an operator-entered hopper weight and then runs the selected protected drop/scatter hardware test using `system-flow-tests/`. It does not read the load cell, connect to Bluetooth, or send data to the database; it can energize motors and the blower relay.
-- `config.example.json`: non-secret configuration template.
+Supabase CLI is an operator/development tool. It does not run on the feeder to upload data. At runtime this firmware sends HTTPS requests to:
 
-## Run the hardware firmware
+```text
+https://giilhohmrytpgyeyysir.supabase.co/functions/v1/device-api/v2/sync
+https://giilhohmrytpgyeyysir.supabase.co/functions/v1/device-api/v2/wait
+```
 
-Install this directory on the Pi, create a private config from `config.example.json`, create the data directory, and put the machine credential in a separate file readable only by the service account (`chmod 600`). The Pi requires the HX711 Python library selected for the installed board, `RPi.GPIO`, and the pinned Bleak dependency in `requirements.txt`. Configure the BLE-9100's exact advertised name or address before enabling its reader.
+The firmware sends the project publishable key in `apikey` and the device's own revocable machine credential in `Authorization: Bearer ...`. It uses protocol major 2 and correlates every response to the exact request ID. The sync route writes accepted observations and events through the backend transaction; there are no direct table writes from the Pi.
 
-Run interactively from the project directory:
+### Operator setup
+
+1. Use Supabase CLI from the backend checkout to confirm the target:
+
+   ```sh
+   supabase projects list
+   supabase functions list --remote=giilhohmrytpgyeyysir
+   ```
+
+   The firmware directory itself does not need a CLI project link. A CLI link is for backend development and migration/function operations; it does not provision the physical feeder.
+
+2. Copy `supabase.env.example` to `/etc/aquafeed/supabase.env`, replace the placeholder with the project's **publishable** key, and set mode `0600`, owned by the `aquafeed` service account. Alternatively, place the URL/key in the private firmware config. Never put a service-role key, database password, or CLI personal access token on the Pi.
+
+3. Install the owner-provisioned physical device UUID in `/etc/aquafeed/config.json`. The physical device must have its own `is_simulated=false` record and owner-issued machine credential. Handoff verification found only the simulator provisioning tool; do not reuse simulator 2222 or its credential. The backend owner must provide the reviewed physical provisioning procedure and deliver its credential securely.
+
+4. Save the machine credential as a one-line file at `/etc/aquafeed/device-credential`, owned by `aquafeed:aquafeed`, mode `0600`. Do not paste it into this repository, shell history, logs or chat.
+
+5. Install the private runtime config from `config.example.json`, leaving GPIO disabled. Start interactively first:
+
+   ```sh
+   export AQUAFEED_CONFIG=/etc/aquafeed/config.json
+   export AQUAFEED_SUPABASE_URL=https://giilhohmrytpgyeyysir.supabase.co
+   export AQUAFEED_SUPABASE_PUBLISHABLE_KEY='the-project-publishable-key'
+   python3 -m aquafeed
+   ```
+
+   The service unit reads `/etc/aquafeed/supabase.env`. The first physical connection should be an idle sync with invalid clock and unavailable/un-calibrated sensors. No GPIO movement is expected while `gpio_enabled` is false.
+
+The CLI confirmed the project and deployed functions, but this checkout currently reports `linked:false`; that is separate from runtime connectivity. There is no valid physical device UUID or machine credential in the handoff, so this firmware has **not** yet authenticated a real feeder or uploaded real readings. A working publishable key alone is not enough to authenticate the device.
+
+## Runtime behavior
+
+- Startup acquires an exclusive lock for the SQLite journal before opening hardware, recovers interrupted operations as failed/unknown without resuming them, and leaves outputs disabled unless the complete local commissioning gate passes.
+- The BCM pin defaults follow the handoff drawing: dispensing motors GPIO18 and GPIO17, swing GPIO22/23, blower relay GPIO24, HX711 DOUT GPIO5 and SCK GPIO6. The actual installed wiring still needs physical confirmation.
+- The journal stores immutable telemetry/event records, request bodies awaiting ACK, a monotonic device sample counter, applied configuration and the wait watermark. A lost response replays the same body and identities.
+- With `independent_telemetry_v1: true`, sync uses the contract 2.8 independent metric DTO, bounded batches of 100 metric observations, exact metric acknowledgements and the oxygen reporting interval. This local flag only selects the wire format; the backend must independently have provisioned `independent_telemetry_v1=true`. Keep it false until the physical profile is confirmed. Otherwise the runtime uses the retained legacy combined DTO.
+- The wait worker uses a separate HTTPS request and connection to `/wait`; it only wakes sync. A 404 disables wait and timed sync continues. The wake response never supplies trusted time or a command.
+- A returned desired snapshot is persisted only if it has no schedules, because local schedule timing and restart recovery are not implemented. Unsupported schedules are rejected while the previous applied snapshot is retained.
+- Manual gram-dose commands are deduplicated and processed in nozzle order. Drop/scatter mode is configured locally per nozzle because the backend command contract has no dispersion-mode field. Actuation stays disabled until the owner-approved capability profile, HX711 calibration, stable weight bounds, motor/relay behavior and independent cutoff evidence are complete.
+- Load-cell calibration is loaded explicitly; the firmware never tares automatically. Missing calibration/capacity/stability information yields unavailable or uncalibrated feed telemetry.
+- The DO model/protocol is unknown in the latest handoff. The earlier BLE-9100 GATT UUID and frame decoder assumptions have been removed. DO currently reports unavailable rather than fabricating a value. Add the BLE reader only after the actual instrument, protocol, units, calibration and fresh-reading rules are verified.
+
+## Install and run
+
+Install the HX711 package matching the board/driver, `RPi.GPIO` from the Raspberry Pi OS packages, and Python dependencies listed in `requirements.txt`. Set the local config and private credential paths, then:
 
 ```sh
-export AQUAFEED_CONFIG=/etc/aquafeed/config.json
 python3 -m aquafeed
 ```
 
-The process starts with actuation disabled. With `gpio_enabled: false`, it does not initialize motor or relay pins. It samples the sensors, saves each sample locally, and attempts backend sync when project settings, capability revision, and the private device credential are present. Missing or invalid readings are sent with a quality state and `null`, never as fabricated zero values. Samples and feed events remain locally journaled when sync is unavailable. Manual feed commands are deduplicated by sequence identity and run nozzle 1 before nozzle 2. Each nozzle's dispersion mode is selected from the local `dispersion.mode_by_nozzle` setting; the current Supabase command contains nozzle and dose but no dispersion-mode field. The default clock quality is `invalid`; only set `synced`/`rtc`/`uncertain` and uncertainty after the Pi clock source is established.
+For service installation, review `systemd/aquafeed.service`; it assumes the package is installed under `/opt/aquafeed/current` and the service account can write only to `/var/lib/aquafeed`.
 
-The load-cell calibration JSON must contain numeric `zero_raw`, numeric nonzero `counts_per_gram`, and a positive integer `revision`. `load_cell_stability_tolerance_g` and `feed_capacity_g` must come from the assembled system's measurements; until both exist, the Pi may show a local gram reading, but it will not mark feed inventory valid in cloud telemetry. Set `bluetooth_sensor.calibration_verified` to true only after the BLE reading has been compared with the BLE-9100 display and its calibration has been confirmed.
+`dry_run_firmware/` is a separate terminal-driven hardware-flow runner using the protected system-flow test modules. It asks for a test weight and dispersion method, but can energize motors and the relay. It is not the production service and does not send telemetry to Supabase.
 
-## Run the dispersion test runner
+## Prototype completion boundary
 
-```sh
-cd dry_run_firmware
-export AQUAFEED_DROP_CONFIG=/home/pi/Firmware/system-flow-tests/hardware-config.local.json
-export AQUAFEED_SCATTER_CONFIG=/home/pi/Firmware/system-flow-tests/hardware-config.scatter.local.json
-export AQUAFEED_HARDWARE_ENABLE=YES_I_HAVE_VERIFIED_THE_WIRING
-python3 dry_run.py
-```
-
-Enter a hopper weight, dispersion mode, nozzle, and run duration. This invokes the existing protected hardware test scripts; the selected motors can run. For scatter mode, use the commissioned scatter config path. This tool does not use the entered weight to calculate or measure the dose.
-
-## Commissioning boundary
-
-The dispersion test programs informed the output pin mapping and actuator sequence. Production manual feed execution is implemented but remains fail-closed until the local profile is fully commissioned. It requires an owner-approved capability profile, calibrated/stable load cell, approved per-nozzle gram bounds and max actuation times, verified independent cutoff and stop behavior, relay polarity, PWM bounds, settling settings, and a trusted clock. Scatter uses timed open-loop swing motion because the installed build has no swing switch; set `dispersion.swing.timed_open_loop_verified` only after the mechanism's travel and safe stop behavior have been measured. Timed motion does not confirm an angle or home position. Do not mark commissioning values true just to enable GPIO.
-
-The 2025 thesis proposal also describes a servo-controlled outlet, ultrasonic level sensor, RTC, and solar power. Those parts are not in the current Revision B wiring/tested controller. This firmware follows the newer wiring handoff: two DC dispensing motors, a DC swing motor, relay-controlled blower, shared HX711, and the later-confirmed Bluetooth DO meter. It does not read an ultrasonic sensor, control solar charging, or execute time-based schedules; no RTC/holdover source has been commissioned. The thesis does not specify BCM GPIO pin numbers; the supplied wiring map is the source for pin assignments. The two documents describe different design revisions, so the thesis's prototype claims and component test results are not treated as evidence for this build.
-
-The BLE frame decoder was recovered from the DO app's companion protocol module and an independent BLE-9100 integration; no live meter frame has been validated on this Pi. Compare readings against the meter display and confirm calibration before relying on database DO telemetry. The firmware uses only DO mg/L and BLE connectivity; it does not send temperature, saturation, ORP, or battery measurements.
-
-This firmware executes authenticated manual gram-dose commands only; fixed-portion doses, local schedules, desired-configuration application, physical pairing, the device wait/wake endpoint, and maintenance lockout resolution are not implemented. It uploads execution events on the next sync after the feed cycle, so the app will not receive live running progress during the motor cycle. The cloud schema has no dispersion-mode field, so the mode mapping is local and the current database history cannot distinguish drop from scatter. Low DO remains monitoring data, not an automatic feeding rule. Do not install a Supabase service-role key on the Pi; use the device's revocable machine credential only.
+The handoff explicitly leaves physical-device provisioning, the BLE instrument protocol, actual wiring verification, approved calibration/capability limits, independent motor cutoff and stop evidence, trusted RTC/holdover, local scheduling, pairing trigger/presentation, and unknown-operation maintenance resolution outstanding. These are required before enabling real dispensing or claiming the complete system is commissioned. Cloud connectivity and firmware code cannot supply missing physical evidence.

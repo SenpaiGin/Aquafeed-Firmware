@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 import json
+import fcntl
+import os
 import sqlite3
 import uuid
 from pathlib import Path
@@ -9,7 +11,15 @@ from pathlib import Path
 
 class Journal:
     def __init__(self, path: str):
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        directory = Path(path).parent
+        directory.mkdir(parents=True, exist_ok=True)
+        self.lock_file = open(directory / "agent.lock", "a+", encoding="utf-8")
+        os.chmod(directory / "agent.lock", 0o600)
+        try:
+            fcntl.flock(self.lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            self.lock_file.close()
+            raise RuntimeError("another AquaFeedPro process owns this device journal") from None
         self.db = sqlite3.connect(path, isolation_level=None, timeout=30)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA journal_mode=WAL")
@@ -29,11 +39,19 @@ class Journal:
         CREATE TABLE IF NOT EXISTS samples(
           boot_id TEXT NOT NULL, sequence INTEGER NOT NULL, body TEXT NOT NULL,
           acknowledged INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(boot_id,sequence));
+        CREATE TABLE IF NOT EXISTS metrics(
+          metric TEXT NOT NULL CHECK(metric IN ('do','feed')),
+          boot_id TEXT NOT NULL, sequence INTEGER NOT NULL, body TEXT NOT NULL,
+          acknowledged INTEGER NOT NULL DEFAULT 0,
+          PRIMARY KEY(metric,boot_id,sequence));
         CREATE TABLE IF NOT EXISTS live_counter(id INTEGER PRIMARY KEY CHECK(id=1), value INTEGER NOT NULL);
         INSERT OR IGNORE INTO live_counter(id,value) VALUES(1,0);
         CREATE TABLE IF NOT EXISTS sync_requests(
           request_id TEXT PRIMARY KEY, body TEXT NOT NULL,
           acknowledged INTEGER NOT NULL DEFAULT 0);
+        CREATE TABLE IF NOT EXISTS configuration(
+          id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL,
+          state TEXT NOT NULL);
         """)
         # Each process incarnation gets a fresh boot identity; sequence remains
         # per-device and monotonic across restarts.
@@ -196,9 +214,77 @@ class Journal:
         value = int(row[0])
         return value
 
+    def current_live_sequence(self) -> int:
+        row = self.db.execute("SELECT value FROM live_counter WHERE id=1").fetchone()
+        return int(row[0])
+
+    def save_configuration(self, snapshot: dict, state: dict) -> None:
+        self.db.execute(
+            "INSERT INTO configuration(id,body,state) VALUES(1,?,?) "
+            "ON CONFLICT(id) DO UPDATE SET body=excluded.body,state=excluded.state",
+            (json.dumps(snapshot, sort_keys=True, allow_nan=False),
+             json.dumps(state, sort_keys=True, allow_nan=False)))
+
+    def load_configuration(self) -> tuple[dict | None, dict]:
+        row = self.db.execute("SELECT body,state FROM configuration WHERE id=1").fetchone()
+        if row is None:
+            return None, {"applied_revision": None, "last_attempt_revision": None,
+                          "last_attempt_status": None, "error_code": None}
+        return json.loads(row["body"]), json.loads(row["state"])
+
+    def get_meta(self, key: str) -> str | None:
+        row = self.db.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+        return str(row[0]) if row is not None else None
+
+    def set_meta(self, key: str, value: str) -> None:
+        self.db.execute("INSERT INTO meta(key,value) VALUES(?,?) "
+                        "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, value))
+
     def append_sample(self, sequence: int, sample: dict) -> None:
         self.db.execute("INSERT INTO samples(boot_id,sequence,body) VALUES(?,?,?)",
                         (self.boot_id, sequence, json.dumps(sample, sort_keys=True, allow_nan=False)))
+
+    def append_metric(self, metric: str, sequence: int, body: dict) -> None:
+        if metric not in ("do", "feed"):
+            raise ValueError("metric must be do or feed")
+        self.db.execute(
+            "INSERT INTO metrics(metric,boot_id,sequence,body) VALUES(?,?,?,?)",
+            (metric, self.boot_id, sequence, json.dumps(body, sort_keys=True, allow_nan=False)),
+        )
+
+    def pending_metrics(self, limit: int = 100) -> list[dict]:
+        rows = self.db.execute(
+            "SELECT metric,boot_id,sequence,body FROM metrics WHERE acknowledged=0 "
+            "ORDER BY sequence, CASE metric WHEN 'do' THEN 0 ELSE 1 END LIMIT ?", (limit,))
+        return [{**json.loads(row["body"]), "metric": row["metric"],
+                 "boot_id": row["boot_id"], "sequence": row["sequence"]} for row in rows]
+
+    def acknowledge_metrics(self, identities: list[dict]) -> None:
+        for identity in identities:
+            self.db.execute(
+                "UPDATE metrics SET acknowledged=1 WHERE metric=? AND boot_id=? AND sequence=?",
+                (identity["metric"], identity["boot_id"], identity["sequence"]))
+
+    def latest_metric(self, metric: str) -> dict | None:
+        row = self.db.execute(
+            "SELECT metric,boot_id,sequence,body FROM metrics WHERE metric=? "
+            "ORDER BY rowid DESC LIMIT 1", (metric,)).fetchone()
+        if row is None:
+            return None
+        return {**json.loads(row["body"]), "metric": row["metric"],
+                "boot_id": row["boot_id"], "sequence": row["sequence"]}
+
+    def metric_sequence_pending(self, sequence: int) -> dict:
+        result = {}
+        for metric in ("do", "feed"):
+            row = self.db.execute(
+                "SELECT metric,boot_id,sequence,body FROM metrics "
+                "WHERE metric=? AND boot_id=? AND sequence=? AND acknowledged=0",
+                (metric, self.boot_id, sequence)).fetchone()
+            if row is not None:
+                result[metric] = {**json.loads(row["body"]), "metric": row["metric"],
+                                  "boot_id": row["boot_id"], "sequence": row["sequence"]}
+        return result
 
     def pending_samples(self, limit: int = 100) -> list[dict]:
         rows = self.db.execute("SELECT boot_id,sequence,body FROM samples WHERE acknowledged=0 ORDER BY rowid LIMIT ?", (limit,))
@@ -228,3 +314,12 @@ class Journal:
 
     def complete_sync(self, request_id: str) -> None:
         self.db.execute("UPDATE sync_requests SET acknowledged=1 WHERE request_id=?", (request_id,))
+
+    def close(self) -> None:
+        try:
+            self.db.close()
+        finally:
+            try:
+                fcntl.flock(self.lock_file.fileno(), fcntl.LOCK_UN)
+            finally:
+                self.lock_file.close()

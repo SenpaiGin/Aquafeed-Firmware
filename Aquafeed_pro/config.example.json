@@ -1,7 +1,8 @@
 {
   "device_id": "",
-  "supabase_url": "",
+  "supabase_url": "https://giilhohmrytpgyeyysir.supabase.co",
   "supabase_publishable_key": "",
+  "independent_telemetry_v1": false,
   "credential_file": "/etc/aquafeed/device-credential",
   "data_dir": "/var/lib/aquafeed",
   "firmware_version": "0.1.0-dev",
@@ -15,6 +16,7 @@
     "uncertainty_ms": null
   },
   "sample_interval_seconds": 30,
+  "oxygen_report_interval_seconds": null,
   "load_cell_stability_tolerance_g": null,
   "feed_capacity_g": null,
   "pins_bcm": {
@@ -55,9 +57,6 @@
     "enabled": false,
     "name": "",
     "address": "",
-    "service_uuid": "0000ff01-0000-1000-8000-00805f9b34fb",
-    "characteristic_uuid": "0000ff02-0000-1000-8000-00805f9b34fb",
-    "scan_seconds": 5,
     "calibration_verified": false
   }
 }

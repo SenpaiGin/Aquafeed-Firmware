@@ -1,8 +1,8 @@
 """Hardware boundaries for the Revision B Raspberry Pi controller.
 
 GPIO is imported only after the explicit commissioning gate. The load-cell
-adapter never tares automatically and the BLE adapter only accepts fresh
-BLE-9100 FF01/FF02 frames.
+adapter never tares automatically. The DO instrument's model/protocol is not
+identified by the current hardware handoff, so the BLE reader fails closed.
 """
 
 from __future__ import annotations
@@ -29,21 +29,6 @@ class HardwareUnavailable(RuntimeError):
 
 class FeedStartExpired(HardwareUnavailable):
     """The start window elapsed before actuator outputs were enabled."""
-
-
-def decode_ble9100(frame: bytes) -> float:
-    """Decode only DO mg/L from the app's documented 24-byte BLE frame."""
-    if len(frame) != 24:
-        raise ValueError("BLE-9100 frame must contain 24 bytes")
-    data = bytearray(frame)
-    for i in range(len(data) - 1, 0, -2):
-        current, previous = data[i], data[i - 1]
-        data[i] = (~((((current & 0x55) << 1) | ((previous & 0xAA) >> 1)))) & 0xFF
-        data[i - 1] = (~((((previous & 0x55) << 1) | ((current & 0xAA) >> 1)))) & 0xFF
-    value = ((data[3] << 8) | data[4]) / 100.0
-    if not math.isfinite(value) or not 0 <= value <= 30:
-        raise ValueError("decoded dissolved oxygen is outside the BLE-9100 range")
-    return value
 
 
 class LoadCell:
@@ -106,7 +91,7 @@ class LoadCell:
 
 
 class DissolvedOxygen:
-    """BLE-9100 reader using Bleak; no temperature/ORP/saturation are exposed."""
+    """Fail-closed BLE boundary pending the instrument's verified protocol."""
 
     def __init__(self, config: dict):
         self.settings = config.get("bluetooth_sensor") or {}
@@ -115,66 +100,11 @@ class DissolvedOxygen:
     async def read(self) -> Reading:
         if not self.settings.get("enabled", False):
             return Reading(None, "unavailable")
-        try:
-            from bleak import BleakClient, BleakScanner
-        except ImportError:
-            return Reading(None, "unavailable")
-
-        service_uuid = self.settings.get("service_uuid", "0000ff01-0000-1000-8000-00805f9b34fb")
-        characteristic_uuid = self.settings.get("characteristic_uuid", "0000ff02-0000-1000-8000-00805f9b34fb")
-        wanted_name = self.settings.get("name")
-        wanted_address = self.settings.get("address")
-        timeout = min(max(float(self.settings.get("scan_seconds", 5)), 1), 15)
-        try:
-            found = await BleakScanner.discover(timeout=timeout, return_adv=True)
-            device = None
-            for candidate, advertisement in found.values():
-                name = candidate.name or advertisement.local_name
-                if wanted_address and candidate.address.lower() == wanted_address.lower():
-                    device = candidate
-                    break
-                if not wanted_address and wanted_name and name == wanted_name:
-                    device = candidate
-                    break
-            if device is None:
-                return Reading(None, "unavailable")
-
-            samples: list[float] = []
-            async with BleakClient(device, timeout=10) as client:
-                service = client.services.get_service(service_uuid)
-                characteristic = service.get_characteristic(characteristic_uuid) if service else None
-                if characteristic is None:
-                    return Reading(None, "error")
-                try:
-                    raw = await client.read_gatt_char(characteristic)
-                    samples.append(decode_ble9100(bytes(raw)))
-                except Exception:
-                    pass
-                if not samples:
-                    event = asyncio.Event()
-
-                    def notification(_sender, data: bytearray) -> None:
-                        try:
-                            samples.append(decode_ble9100(bytes(data)))
-                        except ValueError:
-                            return
-                        event.set()
-
-                    await client.start_notify(characteristic, notification)
-                    try:
-                        await asyncio.wait_for(event.wait(), timeout=5)
-                    finally:
-                        await client.stop_notify(characteristic)
-            if not samples:
-                return Reading(None, "error")
-            self.last = Reading(samples[-1], "valid", time.monotonic())
-            if self.settings.get("calibration_verified") is not True:
-                return Reading(self.last.value, "uncalibrated", self.last.acquired_monotonic)
-            return self.last
-        except asyncio.TimeoutError:
-            return Reading(None, "unavailable")
-        except Exception:
-            return Reading(None, "unavailable")
+        # The December handoff explicitly says the instrument model, GATT
+        # contract, units, calibration and acquisition rules are unknown. A
+        # connection alone cannot be converted into a trustworthy DO value.
+        self.last = Reading(None, "unavailable", time.monotonic())
+        return self.last
 
 
 class Sensors:
@@ -188,9 +118,15 @@ class Sensors:
             self.load_cell_error = True
         self.do_sensor = DissolvedOxygen(config)
 
+    def read_feed(self) -> Reading:
+        return self.load_cell.read() if self.load_cell else Reading(None, "unavailable")
+
+    async def read_do(self) -> Reading:
+        return await self.do_sensor.read()
+
     async def read(self) -> tuple[Reading, Reading]:
-        feed = self.load_cell.read() if self.load_cell else Reading(None, "unavailable")
-        dissolved_oxygen = await self.do_sensor.read()
+        feed = await asyncio.to_thread(self.read_feed)
+        dissolved_oxygen = await self.read_do()
         return feed, dissolved_oxygen
 
     def close(self) -> None:

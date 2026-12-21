@@ -8,10 +8,12 @@ Type=simple
 User=aquafeed
 Group=aquafeed
 Environment=AQUAFEED_CONFIG=/etc/aquafeed/config.json
+EnvironmentFile=-/etc/aquafeed/supabase.env
 WorkingDirectory=/opt/aquafeed/current
 ExecStart=/usr/bin/python3 -m aquafeed
 Restart=on-failure
 RestartSec=5
+UMask=0077
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
