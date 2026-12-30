@@ -4,7 +4,7 @@ This is the prototype device agent for the Revision B feeder. It reads the share
 
 ## Supabase connection
 
-The December 5 handoff pins the development project to `giilhohmrytpgyeyysir` (`Thesis Project`). Supabase CLI inspection on December 6 confirmed that the project is active and that `device-api` v9, `app-api` v12 and `push-sender` v3 are active. The `device-api` handler authenticates the feeder's machine credential; `verify_jwt=false` at the gateway does not make the handler unauthenticated.
+The December 15 developer handoff records the development project as `giilhohmrytpgyeyysir` (`Thesis Project`), with migration `20261214000000` and deployed `app-api` v13, `device-api` v10 and `push-sender` v3. The `device-api` handler authenticates the feeder's machine credential; `verify_jwt=false` at the gateway does not make the handler unauthenticated. Those are handoff observations, not a live check performed by this firmware.
 
 Supabase CLI is an operator/development tool. It does not run on the feeder to upload data. At runtime this firmware sends HTTPS requests to:
 
@@ -28,7 +28,7 @@ The firmware sends the project publishable key in `apikey` and the device's own 
 
 2. Copy `supabase.env.example` to `/etc/aquafeed/supabase.env`, replace the placeholder with the project's **publishable** key, and set mode `0600`, owned by the `aquafeed` service account. Alternatively, place the URL/key in the private firmware config. Never put a service-role key, database password, or CLI personal access token on the Pi.
 
-3. Install the owner-provisioned physical device UUID in `/etc/aquafeed/config.json`. The physical device must have its own `is_simulated=false` record and owner-issued machine credential. Handoff verification found only the simulator provisioning tool; do not reuse simulator 2222 or its credential. The backend owner must provide the reviewed physical provisioning procedure and deliver its credential securely.
+3. Install the owner-approved `capabilities_revision` and matching local physical profile in `/etc/aquafeed/config.json`. The physical device must have its own `is_simulated=false` record and owner-issued machine credential. The device API identifies sync traffic from that credential; a UUID is not sent in the sync URL or request. Keep the physical UUID in local config before accepting feed commands or enabling commissioning, so command identity can be checked. Never reuse a simulator identity or credential. The backend owner must provide the reviewed physical provisioning procedure and deliver the credential securely.
 
 4. Save the machine credential as a one-line file at `/etc/aquafeed/device-credential`, owned by `aquafeed:aquafeed`, mode `0600`. Do not paste it into this repository, shell history, logs or chat.
 
@@ -43,7 +43,7 @@ The firmware sends the project publishable key in `apikey` and the device's own 
 
    The service unit reads `/etc/aquafeed/supabase.env`. The first physical connection should be an idle sync with invalid clock and unavailable/un-calibrated sensors. No GPIO movement is expected while `gpio_enabled` is false.
 
-The CLI confirmed the project and deployed functions, but this checkout currently reports `linked:false`; that is separate from runtime connectivity. There is no valid physical device UUID or machine credential in the handoff, so this firmware has **not** yet authenticated a real feeder or uploaded real readings. A working publishable key alone is not enough to authenticate the device.
+The CLI confirmed the project and deployed functions, but this checkout currently reports `linked:false`; that is separate from runtime connectivity. The handoff does not include the physical feeder's machine credential, capability revision or approved profile, so this firmware has **not** yet authenticated a real feeder or uploaded real readings. A publishable key alone is not enough. For telemetry-only sync, local `device_id` may be blank; commands remain held and commissioning remains disabled until a valid local UUID is installed.
 
 ## Runtime behavior
 
@@ -71,4 +71,8 @@ For service installation, review `systemd/aquafeed.service`; it assumes the pack
 
 ## Prototype completion boundary
 
-The handoff explicitly leaves physical-device provisioning, the BLE instrument protocol, actual wiring verification, approved calibration/capability limits, independent motor cutoff and stop evidence, trusted RTC/holdover, local scheduling, pairing trigger/presentation, and unknown-operation maintenance resolution outstanding. These are required before enabling real dispensing or claiming the complete system is commissioned. Cloud connectivity and firmware code cannot supply missing physical evidence.
+The phone signs in with its device name and password; the Pi uses a separate private machine credential. The handoff requires no physical pairing button, camera, QR label or temporary code display.
+
+The handoff still leaves physical-device provisioning, the BLE instrument protocol, actual wiring verification, approved calibration/capability limits, independent motor cutoff and stop evidence, trusted RTC/holdover, local scheduling, and unknown-operation maintenance resolution outstanding. Manual gram feeding remains behind the commissioning gate; this firmware does not enable GPIO or claim physical acceptance until those inputs are approved and verified. Local schedules remain rejected until durable offline execution, clock handling, collision admission and restart behavior are implemented. The current backend route documents manual maintenance acknowledgment support, but this firmware does not yet expose a protected operator workflow for it; scheduled unknown recovery remains a backend integration gap.
+
+Inventory telemetry now treats the configured hopper capacity as a validity bound. Negative or over-capacity readings are reported with null weight/percentage/calibration fields and an error quality; they are not clamped into a plausible percentage. A missing capacity or calibration revision remains uncalibrated.

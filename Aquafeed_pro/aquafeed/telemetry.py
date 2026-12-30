@@ -26,12 +26,17 @@ def sample_payload(config: dict, journal, feed, do_reading, calibration_revision
     capacity = config.get("feed_capacity_g")
     capacity_valid = isinstance(capacity, (int, float)) and not isinstance(capacity, bool) and math.isfinite(capacity) and capacity > 0
     revision_valid = type(calibration_revision) is int and calibration_revision > 0
-    feed_valid = (feed.quality == "valid" and feed.value is not None and not isinstance(feed.value, bool)
-                  and isinstance(feed.value, (int, float)) and math.isfinite(feed.value)
-                  and capacity_valid and revision_valid)
+    feed_numeric = (feed.value is not None and not isinstance(feed.value, bool)
+                    and isinstance(feed.value, (int, float)) and math.isfinite(feed.value))
+    # Capacity is a physical bound, not a display range. A value outside it
+    # indicates a bad calibration, tare, or configured capacity and must never
+    # be silently converted into a plausible 0–100% reading.
+    feed_in_range = (feed_numeric and capacity_valid
+                     and 0 <= float(feed.value) <= float(capacity))
+    feed_valid = (feed.quality == "valid" and feed_in_range and revision_valid)
     feed_percent = None
     if feed_valid:
-        feed_percent = min(100.0, max(0.0, float(feed.value) * 100.0 / float(capacity)))
+        feed_percent = float(feed.value) * 100.0 / float(capacity)
     # Calibration identity comes from the loaded calibration file, never a guessed value.
     calibration_revision = calibration_revision if feed_valid else None
     do_valid = (do_reading.quality == "valid" and do_reading.value is not None
@@ -44,7 +49,15 @@ def sample_payload(config: dict, journal, feed, do_reading, calibration_revision
         "do_quality": "valid" if do_valid else do_reading.quality if do_reading.quality in ("unavailable", "uncalibrated", "error") else "error",
         "feed_remaining_g": max(0.0, float(feed.value)) if feed_valid else None,
         "feed_percent": feed_percent,
-        "feed_quality": "valid" if feed_valid else feed.quality if feed.quality in ("unavailable", "uncalibrated", "error") else "unavailable",
+        "feed_quality": (
+            "valid" if feed_valid
+            else "error" if (feed.quality == "valid" and
+                              (not feed_numeric or (capacity_valid and
+                               not 0 <= float(feed.value) <= float(capacity))))
+            else "uncalibrated" if feed.quality == "valid"
+            else feed.quality if feed.quality in ("unavailable", "uncalibrated", "error")
+            else "unavailable"
+        ),
         "calibration_revision": calibration_revision,
     }
     if sample["calibration_revision"] is not None and (type(sample["calibration_revision"]) is not int or sample["calibration_revision"] < 1):
@@ -88,12 +101,14 @@ def metric_observation(config: dict, journal, metric: str, reading, sequence: in
         capacity_ok = (isinstance(capacity, (int, float)) and not isinstance(capacity, bool)
                        and math.isfinite(capacity) and capacity > 0)
         revision_ok = type(calibration_revision) is int and calibration_revision > 0
-        if quality == "valid" and capacity_ok and revision_ok:
+        value_in_range = capacity_ok and 0 <= float(value) <= float(capacity) if quality == "valid" else False
+        if quality == "valid" and value_in_range and revision_ok:
             body["feed_remaining_g"] = float(value)
-            body["feed_percent"] = min(100.0, max(0.0, float(value) * 100.0 / float(capacity)))
+            body["feed_percent"] = float(value) * 100.0 / float(capacity)
             body["calibration_revision"] = calibration_revision
         else:
-            body["quality"] = "uncalibrated" if quality == "valid" else quality
+            body["quality"] = ("error" if quality == "valid" and capacity_ok and not value_in_range
+                               else "uncalibrated" if quality == "valid" else quality)
     else:
         raise ValueError("metric must be do or feed")
     journal.append_metric(metric, sequence, body)

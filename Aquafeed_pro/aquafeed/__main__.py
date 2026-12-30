@@ -88,6 +88,7 @@ async def run() -> int:
         print("AquaFeedPro: DO returns unavailable; no instrument-specific Bluetooth protocol has been verified")
 
     client = None
+    identity_ready = False
     try:
         credential = read_credential(config)
         try:
@@ -95,10 +96,26 @@ async def run() -> int:
             identity_ready = True
         except (ValueError, TypeError, AttributeError):
             identity_ready = False
-        if credential and identity_ready and config.get("supabase_url") and config.get("supabase_publishable_key"):
+        # device-api derives the feeder identity from its private machine
+        # credential. The UUID is not part of the sync URL or request body.
+        # Keep local UUID validation for command admission and commissioning,
+        # but allow an authenticated telemetry-only connection without it.
+        capability_revision_ready = (type(config.get("capabilities_revision")) is int
+                                     and config["capabilities_revision"] > 0)
+        if (credential and config.get("supabase_url") and config.get("supabase_publishable_key")
+                and capability_revision_ready):
             client = DeviceClient(config, credential)
         else:
-            print("AquaFeedPro: API sync disabled until the physical device UUID, project settings, and private machine credential are installed")
+            missing = []
+            if not credential:
+                missing.append("private machine credential")
+            if not config.get("supabase_url") or not config.get("supabase_publishable_key"):
+                missing.append("Supabase project settings")
+            if not capability_revision_ready:
+                missing.append("owner-approved capability revision")
+            print("AquaFeedPro: API sync disabled until " + " and ".join(missing) + " are installed")
+        if client and not identity_ready:
+            print("AquaFeedPro: telemetry sync can connect; feed commands remain disabled until the local device UUID is installed")
     except Exception as exc:
         print(f"AquaFeedPro: API sync disabled ({type(exc).__name__})", file=sys.stderr)
 
@@ -213,9 +230,11 @@ async def run() -> int:
                     if configuration_changed:
                         next_sync = 0.0
                     if response.get("command"):
-                        if process_manual_command(
-                            response["command"], body["request_id"], config,
-                            journal, actuators, sensors,
+                        if not identity_ready:
+                            print("AquaFeedPro: feed command held; local device UUID is required to verify command identity")
+                        elif process_manual_command(
+                                response["command"], body["request_id"], config,
+                                journal, actuators, sensors,
                         ):
                             # Upload the newly journaled run events promptly. The
                             # sequence ID journal prevents a replay from actuating twice.
