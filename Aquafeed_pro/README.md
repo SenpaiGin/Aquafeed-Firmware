@@ -26,24 +26,26 @@ The firmware sends the project publishable key in `apikey` and the device's own 
 
    The firmware directory itself does not need a CLI project link. A CLI link is for backend development and migration/function operations; it does not provision the physical feeder.
 
-2. Copy `supabase.env.example` to `/etc/aquafeed/supabase.env`, replace the placeholder with the project's **publishable** key, and set mode `0600`, owned by the `aquafeed` service account. Alternatively, place the URL/key in the private firmware config. Never put a service-role key, database password, or CLI personal access token on the Pi.
+2. Copy `supabase.env.example` to `/etc/aquafeed/supabase.env`, replace the placeholder with the project's **publishable** key, and set mode `0600`, owned by the `aquafeed` service account. Alternatively, place the URL/key in the private firmware config. Never put a service-role key, database password, or CLI personal access token on the Pi. The file contains placeholders and is not usable until you fill in the publishable key.
 
-3. Install the owner-approved `capabilities_revision` and matching local physical profile in `/etc/aquafeed/config.json`. The physical device must have its own `is_simulated=false` record and owner-issued machine credential. The device API identifies sync traffic from that credential; a UUID is not sent in the sync URL or request. Keep the physical UUID in local config before accepting feed commands or enabling commissioning, so command identity can be checked. Never reuse a simulator identity or credential. The backend owner must provide the reviewed physical provisioning procedure and deliver the credential securely.
+3. Copy `config.example.json` to `/etc/aquafeed/config.json`. Replace `device_id` (`REPLACE_WITH_OWNER_VERIFIED_PHYSICAL_DEVICE_UUID`) with the physical feeder's owner-confirmed UUID, and replace `capabilities_revision` (`0`) with its owner-approved positive integer. The physical device must have its own `is_simulated=false` record and owner-issued machine credential. The device API identifies sync traffic from that credential; a UUID is not sent in the sync URL or request. Never reuse a simulator identity or credential. The backend owner must provide the reviewed physical provisioning procedure and deliver the credential securely. See [credentials and provisioning](credentials-and-provisioning.md) for each value and where it belongs.
 
-4. Save the machine credential as a one-line file at `/etc/aquafeed/device-credential`, owned by `aquafeed:aquafeed`, mode `0600`. Do not paste it into this repository, shell history, logs or chat.
+4. Use `device-credential.example` only as a format reference. Put the owner-issued machine credential in `/etc/aquafeed/device-credential`, owned by `aquafeed:aquafeed`, mode `0600`. On this checkout, `device-credential.local` is ignored and can hold a private local value. Do not overwrite or rotate an existing credential unless the backend owner explicitly issues a replacement. Never commit the filled file or paste it into shell history, logs or chat. The application phone login is separate and must not be put in this file.
 
 5. Install the private runtime config from `config.example.json`, leaving GPIO disabled. Start interactively first:
 
    ```sh
    export AQUAFEED_CONFIG=/etc/aquafeed/config.json
-   export AQUAFEED_SUPABASE_URL=https://giilhohmrytpgyeyysir.supabase.co
-   export AQUAFEED_SUPABASE_PUBLISHABLE_KEY='the-project-publishable-key'
+   # Fill these from supabase.env; do not put secrets directly in shell history.
+   set -a
+   . /etc/aquafeed/supabase.env
+   set +a
    python3 -m aquafeed
    ```
 
    The service unit reads `/etc/aquafeed/supabase.env`. The first physical connection should be an idle sync with invalid clock and unavailable/un-calibrated sensors. No GPIO movement is expected while `gpio_enabled` is false.
 
-The CLI confirmed the project and deployed functions, but this checkout currently reports `linked:false`; that is separate from runtime connectivity. The handoff does not include the physical feeder's machine credential, capability revision or approved profile, so this firmware has **not** yet authenticated a real feeder or uploaded real readings. A publishable key alone is not enough. For telemetry-only sync, local `device_id` may be blank; commands remain held and commissioning remains disabled until a valid local UUID is installed.
+The handoff does not include the physical feeder's machine credential, capability revision or approved profile, so this firmware has **not** yet authenticated a real feeder or uploaded real readings. A publishable key alone is not enough. The app's device name/password grants phone access and does not authenticate the Pi. For telemetry-only sync, local `device_id` may be blank; commands remain held and commissioning remains disabled until a valid local UUID is installed. Sync still requires a positive owner-approved capability revision and active machine credential.
 
 ## Runtime behavior
 

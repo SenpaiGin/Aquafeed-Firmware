@@ -1,5 +1,5 @@
 {
-  "device_id": "",
+  "device_id": "REPLACE_WITH_OWNER_VERIFIED_PHYSICAL_DEVICE_UUID",
   "supabase_url": "https://giilhohmrytpgyeyysir.supabase.co",
   "supabase_publishable_key": "",
   "independent_telemetry_v1": false,
@@ -7,7 +7,7 @@
   "data_dir": "/var/lib/aquafeed",
   "firmware_version": "0.1.0-dev",
   "protocol_major": 2,
-  "capabilities_revision": null,
+  "capabilities_revision": 0,
   "commissioned": false,
   "gpio_enabled": false,
   "timezone": "Asia/Manila",

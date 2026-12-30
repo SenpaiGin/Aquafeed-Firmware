@@ -241,7 +241,11 @@ async def run() -> int:
                             next_sync = 0.0
                             continue
                 except Exception as exc:
-                    message = str(exc) if isinstance(exc, DeviceApiError) else type(exc).__name__
+                    # A NameError identifies a missing Python symbol and does not
+                    # contain request data or credentials; include its message so
+                    # an installation can report the actionable source of failure.
+                    message = (str(exc) if isinstance(exc, (DeviceApiError, NameError))
+                               else type(exc).__name__)
                     print(f"AquaFeedPro: sync deferred ({message})", file=sys.stderr)
                     next_sync = time.monotonic() + interval
             timeout = max(0.1, min(interval, next_sync - time.monotonic()) if next_sync > time.monotonic() else interval)
